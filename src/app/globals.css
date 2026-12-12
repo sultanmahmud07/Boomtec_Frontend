@@ -1,26 +1,349 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-mona-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-mona-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Exact Bexon Home-03 Theme Tokens */
+  --color-tj-primary: #1e8a8a;
+  --color-tj-primary-dark: #166e6e;
+  --color-tj-bg: #d8e5e5;
+  --color-tj-bg-2: #cee0e0;
+  --color-tj-bg-3: #202e30;
+  --color-tj-dark: #0c1e21;
+  --color-tj-dark-2: #18292c;
+  --color-tj-body: #364e52;
+  --color-tj-body-2: #a9b8b8;
+  --color-tj-body-3: #67787a;
+  --color-tj-grey: #ecf0f0;
+  --color-tj-border: #c9d1d1;
+  --color-tj-border-dark: #313d3d;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ecf0f0;
+  --foreground: #0c1e21;
+  --card: #ffffff;
+  --card-foreground: #0c1e21;
+  --popover: #ffffff;
+  --popover-foreground: #0c1e21;
+  --primary: #1e8a8a;
+  --primary-foreground: #ffffff;
+  --secondary: #d8e5e5;
+  --secondary-foreground: #0c1e21;
+  --muted: #cee0e0;
+  --muted-foreground: #364e52;
+  --accent: #d8e5e5;
+  --accent-foreground: #0c1e21;
+  --destructive: #dc2626;
+  --border: #c9d1d1;
+  --input: #c9d1d1;
+  --ring: #1e8a8a;
+  --radius: 0.75rem;
+
+  --tj-color-theme-primary: #1e8a8a;
+  --tj-color-theme-bg: #d8e5e5;
+  --tj-color-theme-bg-2: #cee0e0;
+  --tj-color-theme-bg-3: #202e30;
+  --tj-color-theme-dark: #0c1e21;
+  --tj-color-theme-dark-2: #18292c;
+  --tj-color-heading-primary: #0c1e21;
+  --tj-color-text-body: #364e52;
+  --tj-color-text-body-2: #a9b8b8;
+  --tj-color-text-body-3: #67787a;
+  --tj-color-grey-1: #ecf0f0;
+  --tj-color-border-1: #c9d1d1;
+  --tj-color-border-2: #313d3d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    background-color: var(--tj-color-grey-1);
+    color: var(--tj-color-text-body);
+    @apply antialiased selection:bg-[#1e8a8a]/20 selection:text-[#0c1e21];
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--tj-color-heading-primary);
+    letter-spacing: -0.03em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Bexon dashed eyebrow badge (.sub-title) */
+.bexon-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px dashed #c9d1d1;
+  border-radius: 4px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #0c1e21;
+}
+
+.bexon-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Outlined Marquee Typography */
+.bexon-stroke-text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+@media (max-width: 640px) {
+  .bexon-stroke-text {
+    -webkit-text-stroke: 1.4px #ffffff;
+  }
+}
+
+@keyframes bexon-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bexon-marquee-vertical {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-bexon-marquee {
+  display: flex;
+  width: max-content;
+  animation: bexon-marquee 28s linear infinite;
+}
+
+.animate-bexon-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-bexon-marquee-vertical {
+  display: flex;
+  flex-direction: column;
+  animation: bexon-marquee-vertical 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bexon-marquee,
+  .animate-bexon-marquee-vertical {
+    animation: none;
+  }
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.boomtec-modal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    display 200ms ease,
+    overlay 200ms ease;
+  transition-behavior: allow-discrete;
+}
+
+dialog.boomtec-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.boomtec-modal[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+dialog.boomtec-modal::backdrop {
+  background: rgb(12 30 33 / 0.68);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    display 200ms ease,
+    overlay 200ms ease;
+  transition-behavior: allow-discrete;
+}
+
+dialog.boomtec-modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.boomtec-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Swipeable Mobile Navigation Drawer */
+.boomtec-drawer {
+  --drawer-width: min(21rem, 84dvw);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.boomtec-drawer::backdrop {
+  background: rgb(12 30 33);
+  opacity: calc(var(--drawer-backdrop) * 0.66);
+}
+
+.boomtec-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.boomtec-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boomtec-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.boomtec-drawer-spacer {
+  scroll-snap-align: start;
+  scroll-initial-target: nearest;
+}
+
+.boomtec-drawer-sheet {
+  height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-align: end;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .boomtec-drawer {
+    timeline-scope: --drawer-fade;
+    animation: boomtec-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .boomtec-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @keyframes boomtec-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.boomtec-modal,
+  dialog.boomtec-modal::backdrop {
+    transition: none;
+  }
+}
+
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgb(12 30 33 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(12 30 33 / 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-engineering-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
