@@ -1,116 +1,178 @@
 "use client";
 
-import React, { useState } from "react";
-import { Newspaper, ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { ChevronRight, Home } from "lucide-react";
+import { BlogCard } from "@/components/blog-card";
+import { BlogSidebar } from "@/components/blog-sidebar";
 import { useSite } from "@/components/site-provider";
 import { NEWS_DISPATCHES } from "@/data/boomtec-data";
 
-const TAGS = ["All", "Equipment Release", "Field Reference", "Engineering Note"] as const;
-
 export function NewsPageView() {
-  const { isChinese, openAssessment } = useSite();
-  const [selectedTag, setSelectedTag] = useState<(typeof TAGS)[number]>("All");
+  const { isChinese } = useSite();
+  const searchParams = useSearchParams();
 
-  const visibleItems =
-    selectedTag === "All"
-      ? NEWS_DISPATCHES
-      : NEWS_DISPATCHES.filter((item) => item.tag === selectedTag);
+  const initialCategory = searchParams.get("category") ?? "All";
+  const initialTag = searchParams.get("tag") ?? "";
+  const initialQuery = searchParams.get("q") ?? "";
+
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedTag, setSelectedTag] = useState(initialTag);
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+
+  const filteredPosts = useMemo(() => {
+    return NEWS_DISPATCHES.filter((post) => {
+      if (selectedCategory !== "All" && post.tag !== selectedCategory) {
+        return false;
+      }
+      if (selectedTag && !post.tags.includes(selectedTag)) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        const hit =
+          post.title.toLowerCase().includes(q) ||
+          post.excerpt.toLowerCase().includes(q) ||
+          post.tag.toLowerCase().includes(q) ||
+          post.tags.some((t) => t.toLowerCase().includes(q));
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }, [selectedCategory, selectedTag, searchQuery]);
+
+  const hasActiveFilter =
+    selectedCategory !== "All" || selectedTag !== "" || searchQuery.trim() !== "";
 
   return (
-    <>
-      <PageHero
-        eyebrowEn="NEWS & FIELD DISPATCHES"
-        eyebrowZh="动态与技术简报"
-        titleEn="Commissioning milestones & engineering notes."
-        titleZh="设备交付里程碑与工业现场技术简报"
-        subtitleEn="Field performance observations, hot-tap commissioning updates, and practical heat-recovery machinery selection guides."
-        subtitleZh="追踪 Boomtec 在国内工业现场的持续运转数据、不停机并联改造进展与热交换选型笔记。"
-        breadcrumbEn="News"
-        breadcrumbZh="动态资讯"
-        action={
-          <button
-            type="button"
-            onClick={() => openAssessment()}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1e8a8a] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#166e6e]"
-          >
-            <span>{isChinese ? "申请工程评估" : "Request Assessment"}</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
-        }
-      />
-
-      <section className="bg-slate-50 py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="space-y-12 pb-16">
+      {/* Dark-Teal Rounded Banner (matching Reference Image 2) */}
+      <div className="px-2 pt-3 sm:px-4">
+        <section
+          aria-labelledby="blog-banner-heading"
+          className="relative mx-auto flex min-h-[15rem] max-w-[1400px] items-center justify-center overflow-hidden rounded-[12px] bg-[#0c1e21] px-4 py-12 text-center text-white sm:min-h-[18rem]"
+        >
+          <Image
+            src="/images/hero-plant.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-30"
+          />
           <div
-            role="group"
-            aria-label="Filter dispatches by category"
-            className="flex flex-wrap gap-2"
-          >
-            {TAGS.map((tag) => {
-              const active = selectedTag === tag;
-              return (
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#1e8a8a]/45 via-[#0c1e21]/80 to-[#0c1e21]/90"
+          />
+
+          <div className="relative z-10 flex flex-col items-center">
+            <h1
+              id="blog-banner-heading"
+              className="text-3xl font-semibold tracking-tight text-white sm:text-5xl"
+            >
+              {isChinese ? "工程博客与动态" : "Engineering Blog"}
+            </h1>
+
+            <nav aria-label="Breadcrumb" className="mt-4">
+              <ol className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0c1e21]/65 px-4 py-1.5 text-xs text-white/85 backdrop-blur-md">
+                <li>
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-1.5 text-[#1e8a8a] hover:text-white"
+                  >
+                    <Home className="size-3.5" aria-hidden="true" />
+                    <span className="text-white/85">{isChinese ? "首页" : "Home"}</span>
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="size-3.5 text-white/45" />
+                </li>
+                <li aria-current="page" className="font-semibold text-white">
+                  {isChinese ? "博客动态" : "Blog"}
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </section>
+      </div>
+
+      {/* Main Content + Sidebar (matching Reference Image 6) */}
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        {hasActiveFilter && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#c9d1d1] bg-white px-4 py-3 text-sm">
+            <p className="text-[#364e52]">
+              Showing <strong className="text-[#0c1e21]">{filteredPosts.length}</strong>{" "}
+              {filteredPosts.length === 1 ? "article" : "articles"}
+              {selectedCategory !== "All" && ` in ${selectedCategory}`}
+              {selectedTag && ` tagged "${selectedTag}"`}
+              {searchQuery.trim() && ` matching "${searchQuery.trim()}"`}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory("All");
+                setSelectedTag("");
+                setSearchQuery("");
+              }}
+              className="text-xs font-semibold text-[#1e8a8a] underline underline-offset-4 hover:text-[#0c1e21]"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* 2-Column Blog Cards Grid (Left 8 cols) */}
+          <div className="lg:col-span-8">
+            {filteredPosts.length === 0 ? (
+              <div className="rounded-[12px] border border-[#c9d1d1] bg-white p-10 text-center">
+                <p className="text-lg font-semibold text-[#0c1e21]">
+                  No matching engineering articles found.
+                </p>
+                <p className="mt-2 text-sm text-[#364e52]">
+                  Try clearing your category or keyword filter to browse all Boomtec dispatches.
+                </p>
                 <button
-                  key={tag}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedTag(tag)}
-                  className={`min-h-10 rounded-full border px-4 text-xs font-semibold transition-all sm:text-sm ${
-                    active
-                      ? "border-teal-700 bg-teal-700 text-white"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-teal-600/50 hover:text-slate-950"
-                  }`}
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setSelectedTag("");
+                    setSearchQuery("");
+                  }}
+                  className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#1e8a8a] px-6 text-sm font-semibold text-white hover:bg-[#166e6e]"
                 >
-                  {tag}
+                  Reset Filters
                 </button>
-              );
-            })}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {filteredPosts.map((post) => (
+                  <BlogCard
+                    key={post.id}
+                    post={post}
+                    variant="classic"
+                    readMoreLabel={isChinese ? "阅读全文" : "Read More"}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {visibleItems.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 border-t-[3px] border-t-teal-600 bg-white p-6 shadow-xs"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-teal-700">
-                      <Newspaper className="size-3.5" aria-hidden="true" />
-                      <span>{item.tag}</span>
-                    </span>
-                    <time
-                      dateTime={item.date}
-                      className="font-mono text-slate-500"
-                    >
-                      {item.date}
-                    </time>
-                  </div>
-                  <h2 className="mt-3 text-xl font-bold leading-snug text-slate-950">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {item.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-slate-100 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => openAssessment("", `Regarding dispatch: ${item.title}`)}
-                    className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-950"
-                  >
-                    <span>
-                      {isChinese ? "咨询相关工程细节" : "Inquire about this deployment"}
-                    </span>
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
+          {/* Right Sidebar (4 cols) */}
+          <div className="lg:col-span-4">
+            <BlogSidebar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedCategory={selectedCategory}
+              onCategorySelect={setSelectedCategory}
+              selectedTag={selectedTag}
+              onTagSelect={setSelectedTag}
+            />
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

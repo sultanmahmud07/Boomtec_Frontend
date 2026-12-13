@@ -7,8 +7,25 @@ interface BexonButtonProps {
   href?: string;
   onClick?: () => void;
   variant?: "primary" | "dark" | "light";
+  shape?: "pill" | "rect";
   type?: "button" | "submit";
   className?: string;
+}
+
+export function SlidingText({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="relative inline-flex h-[1.15em] overflow-hidden leading-[1.15em]">
+      <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 inline-block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+      >
+        {children}
+      </span>
+    </span>
+  );
 }
 
 export function BexonButton({
@@ -16,11 +33,16 @@ export function BexonButton({
   href,
   onClick,
   variant = "primary",
+  shape = "pill",
   type = "button",
   className = "",
 }: BexonButtonProps) {
-  const baseClasses =
-    "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full p-[5px] pl-6 text-[15px] font-semibold leading-none whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2";
+  const shapeClasses =
+    shape === "rect"
+      ? "rounded-[10px] px-6 py-2.5 min-h-[54px]"
+      : "rounded-full p-[5px] pl-6 min-h-[52px]";
+
+  const baseClasses = `group inline-flex items-center justify-center gap-3 text-[15px] font-semibold leading-none whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${shapeClasses}`;
 
   const variantClasses = {
     primary:
@@ -38,10 +60,10 @@ export function BexonButton({
 
   const content = (
     <>
-      <span>{children}</span>
+      <SlidingText>{children}</SlidingText>
       <span
         aria-hidden="true"
-        className={`inline-flex size-[42px] shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${iconCircleClasses}`}
+        className={`inline-flex size-[40px] shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover:rotate-45 ${iconCircleClasses}`}
       >
         <ArrowUpRight className="size-4.5" />
       </span>

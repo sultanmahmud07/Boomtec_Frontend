@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteProvider } from "@/components/site-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ScrollProgress } from "@/components/scroll-progress";
 
 const monaSans = Mona_Sans({
   variable: "--font-mona-sans",
@@ -47,6 +48,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <ScrollProgress />
         </SiteProvider>
       </body>
     </html>

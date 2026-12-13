@@ -43,16 +43,41 @@ export interface EngineeringPlatform {
   deliverables: string[];
 }
 
+export interface BlogComment {
+  id: string;
+  author: string;
+  initials: string;
+  title: string;
+  date: string;
+  body: string;
+  replies?: BlogComment[];
+}
+
 export interface NewsItem {
   id: string;
+  slug: string;
   date: string;
+  fullDate: string;
   day: string;
   month: string;
-  tag: string;
+  tag: "Equipment" | "Projects" | "Engineering" | "Telemetry";
   author: string;
+  authorRole: string;
+  authorInitials: string;
   title: string;
   excerpt: string;
   image: string;
+  secondaryImages: [string, string];
+  tags: string[];
+  paragraphs: string[];
+  quote: {
+    text: string;
+    author: string;
+  };
+  keyLessonsHeading: string;
+  keyLessonsText: string;
+  takeaways: string[];
+  comments: BlogComment[];
 }
 
 export interface ChooseFeature {
@@ -406,7 +431,7 @@ export const ENGINEERING_TEAM: TeamMember[] = [
     role: "Chief Thermal Architect",
     specialty: "ORC & Exergy Systems",
     initials: "ZH",
-    image: "/images/orc-turbine-skid.jpg",
+    image: "/images/team-1.jpg",
   },
   {
     id: "m2",
@@ -414,62 +439,281 @@ export const ENGINEERING_TEAM: TeamMember[] = [
     role: "Rotating Machinery Lead",
     specialty: "Twin-Screw MVR Rotors",
     initials: "LX",
-    image: "/images/steam-compressor-unit.jpg",
+    image: "/images/team-2.jpg",
   },
   {
     id: "m3",
-    name: "Chen Bo",
-    role: "Pressure Vessel & Metallurgy",
-    specialty: "ASME / GB150 Compliance",
-    initials: "CB",
-    image: "/images/heat-exchanger-module.jpg",
+    name: "Sun Yan",
+    role: "Controls & DCS Director",
+    specialty: "PLC Bypass & Telemetry",
+    initials: "SY",
+    image: "/images/team-3.jpg",
   },
   {
     id: "m4",
-    name: "Sun Yan",
-    role: "Controls & DCS Integration",
-    specialty: "PLC Bypass & Telemetry",
-    initials: "SY",
-    image: "/images/hero-plant.jpg",
+    name: "Chen Bo",
+    role: "Pressure Vessel Director",
+    specialty: "ASME / GB150 Compliance",
+    initials: "CB",
+    image: "/images/team-4.jpg",
   },
 ];
 
 export const NEWS_DISPATCHES: NewsItem[] = [
   {
     id: "news-1",
+    slug: "bt-mvr-1800-continuous-run-crystallizer-duty",
     date: "2026-11-18",
+    fullDate: "18 November, 2026",
     day: "18",
     month: "NOV",
     tag: "Equipment",
-    author: "Boomtec Engineering",
-    title: "BT-MVR 1800 Achieves 10,000-Hour Continuous Run in Crystallizer Duty",
+    author: "Dr. Zhang Hao",
+    authorRole: "Chief Thermal Architect",
+    authorInitials: "ZH",
+    title: "BT-MVR 1800 Achieves 10,000-Hour Continuous Run in Crystallizer Duty.",
     excerpt:
       "Field telemetry from Jiangsu confirms sub-0.4 mm/s rotor vibration across 45%–100% seasonal evaporator turndown.",
     image: "/images/steam-compressor-unit.jpg",
+    secondaryImages: ["/images/orc-turbine-skid.jpg", "/images/hero-plant.jpg"],
+    tags: ["MVR Compressor", "Vapor Recovery", "Chemical", "Telemetry"],
+    paragraphs: [
+      "Continuous mechanical vapor recompression across multi-effect chemical crystallizers demands both rotor precision and tight desuperheating control. In Jiangsu, Boomtec commissioned a BT-MVR 1800 twin-screw skid operating on 104°C saturated flash vapor with entrained condensate droplets.",
+      "Over 10,000 cumulative operating hours, automated water-injection nozzles maintained discharge temperature within ±1.5°C of header setpoint while variable frequency drive modulation handled 45% to 100% batch evaporator swings without surge or shaft seal weeping.",
+    ],
+    quote: {
+      text: "True industrial reliability isn't proven at steady nameplate design—it's proven when batch evaporators drop to 45% load at 3 a.m. and header pressure never flinches.",
+      author: "Lin Xue, Rotating Machinery Lead",
+    },
+    keyLessonsHeading: "Key Lessons from Long-Duration MVR Operation",
+    keyLessonsText:
+      "Maintaining sub-0.4 mm/s bearing housing vibration over an entire production year depends on matching rotor tip clearances to thermal growth curves and protecting suction manifolds against slug liquid carryover during rapid vessel depressurization.",
+    takeaways: [
+      "Replace up to 14.2 t/h of live boiler steam import with closed-loop flash recompression.",
+      "CNC-ground stainless rotors tolerate wet saturated steam without blade erosion.",
+      "Modbus TCP / OPC-UA diagnostics flag fouling or ΔP drift weeks ahead of scheduled turnarounds.",
+    ],
+    comments: [
+      {
+        id: "c-101",
+        author: "Wei Chen",
+        initials: "WC",
+        title: "Remarkable turndown stability!",
+        date: "November 20, 2026 at 09:30 am",
+        body: "Keeping vibration under 0.4 mm/s across 45%–100% load swings solves the exact bottleneck we experienced on single-stage centrifugal blowers.",
+        replies: [
+          {
+            id: "c-102",
+            author: "Lin Xue",
+            initials: "LX",
+            title: "Positive displacement advantage on wet vapor",
+            date: "November 20, 2026 at 02:15 pm",
+            body: "Exactly—positive-displacement twin-screw geometry keeps pressure ratio steady even when evaporator suction density shifts during batch transitions.",
+          },
+        ],
+      },
+      {
+        id: "c-103",
+        author: "Guy Hawkins",
+        initials: "GH",
+        title: "Helpful desuperheating benchmark",
+        date: "November 22, 2026 at 04:40 pm",
+        body: "The ±1.5°C header temperature hold after injection is a solid benchmark for downstream crystallizer heat transfer.",
+      },
+    ],
   },
   {
     id: "news-2",
+    slug: "parallel-prv-steam-expander-without-boiler-shutdown",
     date: "2026-10-04",
+    fullDate: "04 October, 2026",
     day: "04",
     month: "OCT",
     tag: "Projects",
-    author: "Field Commissioning",
-    title: "Parallel PRV Steam Expander Commissioned Without Mill Boiler Shutdown",
+    author: "Chen Bo",
+    authorRole: "Pressure Vessel & Piping Lead",
+    authorInitials: "CB",
+    title: "Parallel PRV Steam Expander Commissioned Without Mill Boiler Shutdown.",
     excerpt:
       "Hot-tap tie-ins enabled the Hebei metallurgy site to bring 2.6 MW of pressure-letdown recovery online during active shift production.",
     image: "/images/hero-plant.jpg",
+    secondaryImages: ["/images/heat-exchanger-module.jpg", "/images/orc-turbine-skid.jpg"],
+    tags: ["Steam Expander", "Metallurgy", "PRV", "Commissioning"],
+    paragraphs: [
+      "Across steelworks and petrochemical complexes, high-pressure steam headers routinely step down through throttling PRV valves—discarding shaft energy across every ton of steam. Yet scheduling a main boiler outage for tie-ins often stalls recovery projects for years.",
+      "At a Hebei metallurgy facility, Boomtec engineered a drop-in BT-EXP 950 parallel skid connected via hot-tap isolation flanges around the existing 2.40 MPa → 0.85 MPa PRV station. An electro-hydraulic governor splits flow smoothly while keeping the legacy PRV on hot standby.",
+    ],
+    quote: {
+      text: "The host steam rail must never feel the recovery skid switch in or trip out. Parallel PRV failover guarantees mill production stays completely isolated from generator events.",
+      author: "Chen Bo, Boomtec Piping Engineering",
+    },
+    keyLessonsHeading: "Designing Zero-Interruption Pressure Let-Down Skids",
+    keyLessonsText:
+      "Parallel expansion works best when valve authority and governor ramp rates are tuned directly to host header volume. Pre-wired factory lube consoles and skid-mounted PLC cabinets reduced on-site crane and cabling time to a single maintenance window.",
+    takeaways: [
+      "2.6 MW continuous shaft power harvested from existing 2.40 MPa → 0.85 MPa pressure drop.",
+      "Downstream header stability maintained within ±0.02 MPa during load steps.",
+      "Pre-tested skid footprint fits adjacent to existing pipe-rack PRV stations.",
+    ],
+    comments: [
+      {
+        id: "c-201",
+        author: "Li Ming",
+        initials: "LM",
+        title: "Zero impact on rolling mill shifts",
+        date: "October 08, 2026 at 11:10 am",
+        body: "Commissioning while our main mill rail stayed at 0.85 MPa saved us an entire planned outage window.",
+      },
+    ],
   },
   {
     id: "news-3",
+    slug: "welded-plate-vs-shell-and-tube-above-2-5-mpa",
     date: "2026-08-27",
+    fullDate: "27 August, 2026",
     day: "27",
     month: "AUG",
     tag: "Engineering",
-    author: "Thermal Systems Lab",
-    title: "Selecting Welded Plate vs Shell-and-Tube Trains Above 2.5 MPa",
+    author: "Sun Yan",
+    authorRole: "Thermal Systems Specialist",
+    authorInitials: "SY",
+    title: "Selecting Welded Plate vs Shell-and-Tube Trains Above 2.5 MPa.",
     excerpt:
       "Practical design guidelines for balancing thermal approach temperature against particulate cleaning intervals.",
     image: "/images/heat-exchanger-module.jpg",
+    secondaryImages: ["/images/steam-compressor-unit.jpg", "/images/hero-plant.jpg"],
+    tags: ["Heat Exchanger", "ASME Sec. VIII", "Metallurgy", "Design Guide"],
+    paragraphs: [
+      "When industrial heat recovery operates above 2.5 MPa with particulate-laden flue gas or sour condensate, selecting between gasket-free welded plate cores and heavy-wall shell-and-tube bundles determines both capital payback and cleaning cadence.",
+      "Our thermal systems group evaluated 18 months of fouling-factor curves across Boomtec BT-PHE 4500 hybrid skids. Pairing a removable-bundle shell preheater on the dirty side with a high-approach welded plate core on the clean secondary loop captures 92% thermal approach without sacrificing turnaround access.",
+    ],
+    quote: {
+      text: "High thermal effectiveness on day one means nothing if particulate bridging doubles your blower ΔP by month six. Design the cleaning door before sizing the heat transfer area.",
+      author: "Sun Yan, Thermal Systems Lab",
+    },
+    keyLessonsHeading: "Balancing Approach Temperature & Fouling Allowance",
+    keyLessonsText:
+      "By staging heat transfer across Duplex 2205 / 316L wetted metallurgy and incorporating hinged inspection ports with CIP flushing manifolds, plants preserve blower headroom and keep turnaround cleaning under one shift.",
+    takeaways: [
+      "Hybrid shell + welded plate staging achieves up to 92% thermal approach above 2.5 MPa.",
+      "Low ΔP channel geometry preserves existing induced-draft fan capacity.",
+      "Hinged doors and CIP ports slash turnaround descaling downtime.",
+    ],
+    comments: [
+      {
+        id: "c-301",
+        author: "Zhao Qiang",
+        initials: "ZQ",
+        title: "Great engineering breakdown!",
+        date: "August 30, 2026 at 03:20 pm",
+        body: "Staging a sacrificial shell preheater ahead of the welded plate core is a smart way to handle sinter dust carryover.",
+      },
+    ],
+  },
+  {
+    id: "news-4",
+    slug: "orc-overhead-condenser-recovery-shandong-refinery",
+    date: "2026-07-14",
+    fullDate: "14 July, 2026",
+    day: "14",
+    month: "JUL",
+    tag: "Projects",
+    author: "Dr. Zhang Hao",
+    authorRole: "Chief Thermal Architect",
+    authorInitials: "ZH",
+    title: "Recovering 11.4 MWth from Catalytic Reformer Overhead Condensers.",
+    excerpt:
+      "How dual-barrier intermediate thermal loops safely isolate Zone 2 hydrocarbon vapors from ORC power generation.",
+    image: "/images/orc-turbine-skid.jpg",
+    secondaryImages: ["/images/heat-exchanger-module.jpg", "/images/steam-compressor-unit.jpg"],
+    tags: ["ORC Skid", "Petrochemical", "Zone 2", "Power Recovery"],
+    paragraphs: [
+      "Refinery overhead vapor streams carry tremendous low-to-medium grade thermal energy at 140°C–165°C, yet hazardous area classification and strict zero cross-contamination rules forbid bringing working organic fluids directly into process towers.",
+      "In Shandong, Boomtec deployed a BT-PHE 4500 pressurized water barrier loop feeding a BT-ORC 2400 turbine-generator skid—delivering 1,850 kW of continuous baseload electricity while cutting cooling-tower makeup water consumption.",
+    ],
+    quote: {
+      text: "Physical isolation via an intermediate pressurized water barrier turns complex refinery overhead duty into clean, predictable ORC baseload generation.",
+      author: "Dr. Zhang Hao, Boomtec",
+    },
+    keyLessonsHeading: "Safety Isolation in Hazardous Zone 2 Recovery",
+    keyLessonsText:
+      "Keeping the ORC power block outside the Zone 2 battery limit while locating only passive ASME Sec. VIII barrier exchangers near the column overhead simplifies permitting and accelerates field commissioning.",
+    takeaways: [
+      "11.4 MWth thermal load captured cleanly at 152°C source temperature.",
+      "1,850 kW baseload electricity offsets plant auxiliary pump loads.",
+      "8,320 operating hours logged annually with full Zone 2 compliance.",
+    ],
+    comments: [],
+  },
+  {
+    id: "news-5",
+    slug: "predictive-vibration-dcs-telemetry-scada-skids",
+    date: "2026-06-09",
+    fullDate: "09 June, 2026",
+    day: "09",
+    month: "JUN",
+    tag: "Telemetry",
+    author: "Sun Yan",
+    authorRole: "Controls & DCS Integration",
+    authorInitials: "SY",
+    title: "Integrating Skid PLC Diagnostics Directly into Plant DCS via OPC-UA.",
+    excerpt:
+      "Why standardized Modbus and OPC-UA bearing and fouling telemetry prevents unplanned recovery skid trips.",
+    image: "/images/hero-plant.jpg",
+    secondaryImages: ["/images/orc-turbine-skid.jpg", "/images/steam-compressor-unit.jpg"],
+    tags: ["Telemetry", "SCADA", "OPC-UA", "Maintenance"],
+    paragraphs: [
+      "Modern recovery machinery shouldn't operate as an opaque black box detached from the plant control room. Boomtec ships every skid with redundant pressure, bearing temperature, and FFT vibration transmitters wired straight to a unified PLC.",
+      "Using native OPC-UA and Modbus TCP maps, central control operators view live enthalpy recovery, valve bypass status, and fouling-trend alerts right alongside host boiler and compressor screens.",
+    ],
+    quote: {
+      text: "When plant operators see bypass health and fouling ΔP trends inside their primary DCS graphic, recovery skids become trusted core assets.",
+      author: "Sun Yan, Controls Lead",
+    },
+    keyLessonsHeading: "Actionable Diagnostics Over Raw Sensor Noise",
+    keyLessonsText:
+      "Rather than flooding operators with hundreds of raw tags, Boomtec structures health indices into three clear tiers: thermal approach drift, rotor vibration envelope, and bypass valve stroke readiness.",
+    takeaways: [
+      "Single-cable redundant Ethernet handoff to plant DCS.",
+      "Automated pre-alarm notifications before ΔP reaches bypass threshold.",
+      "Full 72-hour witnessed FAT telemetry verification prior to shipment.",
+    ],
+    comments: [],
+  },
+  {
+    id: "news-6",
+    slug: "wide-gap-heat-recovery-paper-pulp-dryer-hoods",
+    date: "2026-05-19",
+    fullDate: "19 May, 2026",
+    day: "19",
+    month: "MAY",
+    tag: "Engineering",
+    author: "Lin Xue",
+    authorRole: "Rotating Machinery Lead",
+    authorInitials: "LX",
+    title: "Wide-Gap Thermal Recovery for Moisture-Heavy Paper Dryer Hoods.",
+    excerpt:
+      "Preventing fiber bridging in 118°C wet exhaust heat exchangers while boosting drying cylinder steam pressure.",
+    image: "/images/steam-compressor-unit.jpg",
+    secondaryImages: ["/images/heat-exchanger-module.jpg", "/images/orc-turbine-skid.jpg"],
+    tags: ["Paper & Pulp", "Heat Exchanger", "MVR Compressor"],
+    paragraphs: [
+      "Paper and pulp dryer hoods discharge high-humidity air and pressurized flash condensate laden with fine cellulose fibers. Standard narrow-gap plate heat exchangers clog rapidly under these wet-fiber conditions.",
+      "By combining wide-gap BT-PHE 4500 self-cleaning channels with a BT-MVR 1800 flash booster, Boomtec's Guangdong installation recovers 7.2 MWth continuously while supplying clean 0.55 MPa steam back to the drying cylinders.",
+    ],
+    quote: {
+      text: "Wide-gap channel velocity keeps wet cellulose fibers suspended in condensate drainage instead of bridging across heat transfer plates.",
+      author: "Lin Xue, Boomtec",
+    },
+    keyLessonsHeading: "Self-Cleaning Wet Channel Velocities",
+    keyLessonsText:
+      "Selecting channel spacing above 12 mm combined with automated periodic spray-wash cycles sustains heat transfer effectiveness across long paper-machine campaign runs.",
+    takeaways: [
+      "7.2 MWth recovered from wet hood exhaust & flash condensate.",
+      "Zero fiber bridging across 8,040 annual operating hours.",
+      "Supplies 0.55 MPa upgraded steam directly to drying cylinders.",
+    ],
+    comments: [],
   },
 ];
 
