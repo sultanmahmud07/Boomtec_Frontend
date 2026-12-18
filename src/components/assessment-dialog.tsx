@@ -8,7 +8,6 @@ interface AssessmentFormProps {
   idPrefix?: string;
   defaultMachinery?: string;
   defaultReference?: string;
-  isChinese?: boolean;
   onSubmitted?: () => void;
 }
 
@@ -22,7 +21,6 @@ export function AssessmentForm({
   idPrefix = "assess",
   defaultMachinery = "",
   defaultReference = "",
-  isChinese = false,
   onSubmitted,
 }: AssessmentFormProps) {
   const uid = useId();
@@ -47,23 +45,16 @@ export function AssessmentForm({
   }): FormErrors {
     const next: FormErrors = {};
     if (!values.fullName.trim()) {
-      next.fullName = isChinese
-        ? "请输入您的姓名。"
-        : "Please enter your contact name.";
+      next.fullName = "Please enter your contact name.";
     }
     if (!values.email.trim()) {
-      next.email = isChinese
-        ? "请输入工作邮箱。"
-        : "Please enter a work email address.";
+      next.email = "Please enter a work email address.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      next.email = isChinese
-        ? "请输入有效的邮箱格式。"
-        : "Please enter a valid email address (e.g. name@plant.com).";
+      next.email = "Please enter a valid email address (e.g. name@plant.com).";
     }
     if (values.plantCondition.trim().length < 10) {
-      next.plantCondition = isChinese
-        ? "请简要描述热源温度、压力或工艺限制（至少10个字符）。"
-        : "Please describe your heat source, pressure, or operating target (at least 10 characters).";
+      next.plantCondition =
+        "Please describe your heat source, pressure, or operating target (at least 10 characters).";
     }
     return next;
   }
@@ -102,14 +93,13 @@ export function AssessmentForm({
           <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-teal-700" aria-hidden="true" />
           <div className="space-y-2">
             <h3 className="text-lg font-semibold text-slate-950">
-              {isChinese ? "评估请求已记录" : "Assessment Brief Logged"}
+              Assessment Brief Logged
             </h3>
             <p className="text-sm leading-relaxed text-slate-700">
-              {isChinese
-                ? `感谢 ${fullName}。Boomtec 工艺工程团队将根据您提供的热源与压力边界条件，匹配适用机组路线并联系 ${email}。`
-                : `Thank you, ${fullName}. Boomtec process engineers will review your thermal boundary conditions${
-                    machinery ? ` for ${machinery}` : ""
-                  } and reply to ${email} with a preliminary route match.`}
+              Thank you, {fullName}. Boomtec process engineers will review your
+              thermal boundary conditions
+              {machinery ? ` for ${machinery}` : ""} and reply to {email} with a
+              preliminary route match.
             </p>
             <button
               type="button"
@@ -119,7 +109,7 @@ export function AssessmentForm({
               }}
               className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-teal-700/30 bg-white px-4 text-sm font-medium text-teal-800 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
-              {isChinese ? "提交另一套工况" : "Submit another plant condition"}
+              Submit another plant condition
             </button>
           </div>
         </div>
@@ -138,11 +128,8 @@ export function AssessmentForm({
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={nameId}
-            className="text-sm font-medium text-slate-800"
-          >
-            {isChinese ? "联系人姓名" : "Full name"}{" "}
+          <label htmlFor={nameId} className="text-sm font-medium text-slate-800">
+            Full name{" "}
             <span className="text-rose-600" aria-hidden="true">
               *
             </span>
@@ -163,7 +150,7 @@ export function AssessmentForm({
             onBlur={() => handleBlur("fullName")}
             aria-invalid={touched.fullName && Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? `${nameId}-err` : undefined}
-            placeholder={isChinese ? "张工 / Engineer Name" : "e.g. Wei Chen"}
+            placeholder="e.g. Wei Chen"
             className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-[max(1rem,1em)] text-slate-900 placeholder:text-slate-400 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700/30 aria-[invalid=true]:border-rose-600"
           />
           {touched.fullName && errors.fullName && (
@@ -174,11 +161,8 @@ export function AssessmentForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={companyId}
-            className="text-sm font-medium text-slate-800"
-          >
-            {isChinese ? "工厂 / 公司名称" : "Plant or company"}
+          <label htmlFor={companyId} className="text-sm font-medium text-slate-800">
+            Plant or company
           </label>
           <input
             id={companyId}
@@ -188,7 +172,7 @@ export function AssessmentForm({
             enterKeyHint="next"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder={isChinese ? "例如：山东某化工基地" : "e.g. Shandong Petrochemical"}
+            placeholder="e.g. Shandong Petrochemical"
             className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-[max(1rem,1em)] text-slate-900 placeholder:text-slate-400 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700/30"
           />
         </div>
@@ -196,11 +180,8 @@ export function AssessmentForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={emailId}
-            className="text-sm font-medium text-slate-800"
-          >
-            {isChinese ? "工作邮箱" : "Work email"}{" "}
+          <label htmlFor={emailId} className="text-sm font-medium text-slate-800">
+            Work email{" "}
             <span className="text-rose-600" aria-hidden="true">
               *
             </span>
@@ -236,11 +217,8 @@ export function AssessmentForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={machineryId}
-            className="text-sm font-medium text-slate-800"
-          >
-            {isChinese ? "意向核心设备" : "Target machinery series"}
+          <label htmlFor={machineryId} className="text-sm font-medium text-slate-800">
+            Target machinery series
           </label>
           <select
             id={machineryId}
@@ -249,9 +227,7 @@ export function AssessmentForm({
             onChange={(e) => setMachinery(e.target.value)}
             className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-[max(1rem,1em)] text-slate-900 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700/30"
           >
-            <option value="">
-              {isChinese ? "由 Boomtec 工程团队推荐路线" : "Recommend route from plant specs"}
-            </option>
+            <option value="">Recommend route from plant specs</option>
             {MACHINERY_CATALOG.map((unit) => (
               <option key={unit.id} value={unit.model}>
                 {unit.model} — {unit.name}
@@ -263,7 +239,7 @@ export function AssessmentForm({
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={heatId} className="text-sm font-medium text-slate-800">
-          {isChinese ? "热源介质与温度/压力参数" : "Heat source medium, temperature & pressure"}
+          Heat source medium, temperature &amp; pressure
         </label>
         <input
           id={heatId}
@@ -272,18 +248,14 @@ export function AssessmentForm({
           enterKeyHint="next"
           value={heatSource}
           onChange={(e) => setHeatSource(e.target.value)}
-          placeholder={
-            isChinese
-              ? "例如：145°C 饱和乏汽，0.15 MPa，流量 12 t/h"
-              : "e.g. 165°C exhaust vapor, 0.25 MPa, 14 t/h flow"
-          }
+          placeholder="e.g. 165°C exhaust vapor, 0.25 MPa, 14 t/h flow"
           className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-[max(1rem,1em)] text-slate-900 placeholder:text-slate-400 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700/30"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={condId} className="text-sm font-medium text-slate-800">
-          {isChinese ? "工艺限制与运行目标" : "Process constraints & operating target"}{" "}
+          Process constraints &amp; operating target{" "}
           <span className="text-rose-600" aria-hidden="true">
             *
           </span>
@@ -306,17 +278,11 @@ export function AssessmentForm({
           aria-describedby={
             errors.plantCondition ? `${condId}-err` : `${condId}-help`
           }
-          placeholder={
-            isChinese
-              ? "请说明防爆区等级、允许压降、发电或蒸汽回用目标..."
-              : "Share allowable ΔP, hazardous zone rating, and target steam or power output..."
-          }
+          placeholder="Share allowable ΔP, hazardous zone rating, and target steam or power output..."
           className="min-h-24 w-full rounded-lg border border-slate-300 bg-white p-3.5 text-[max(1rem,1em)] text-slate-900 placeholder:text-slate-400 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700/30 aria-[invalid=true]:border-rose-600"
         />
         <p id={`${condId}-help`} className="text-xs text-slate-500">
-          {isChinese
-            ? "仅用于初步工程路线匹配，不构成商业承诺。"
-            : "Used strictly for preliminary thermodynamic and machinery route matching."}
+          Used strictly for preliminary thermodynamic and machinery route matching.
         </p>
         {touched.plantCondition && errors.plantCondition && (
           <p id={`${condId}-err`} className="text-xs font-medium text-rose-600">
@@ -325,11 +291,11 @@ export function AssessmentForm({
         )}
       </div>
 
-        <button
-          type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1e8a8a] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#166e6e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e8a8a]"
-        >
-        <span>{isChinese ? "提交工程评估请求" : "Request Engineering Assessment"}</span>
+      <button
+        type="submit"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1e8a8a] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#166e6e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e8a8a]"
+      >
+        <span>Request Engineering Assessment</span>
         <ArrowRight className="size-4" aria-hidden="true" />
       </button>
     </form>
@@ -341,7 +307,6 @@ interface AssessmentDialogProps {
   onClose: () => void;
   defaultMachinery?: string;
   defaultReference?: string;
-  isChinese?: boolean;
 }
 
 export function AssessmentDialog({
@@ -349,7 +314,6 @@ export function AssessmentDialog({
   onClose,
   defaultMachinery = "",
   defaultReference = "",
-  isChinese = false,
 }: AssessmentDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -408,10 +372,10 @@ export function AssessmentDialog({
       <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1e8a8a]">
-            {isChinese ? "BOOMTEC 工程路由评估" : "BOOMTEC ROUTE ASSESSMENT"}
+            BOOMTEC ROUTE ASSESSMENT
           </p>
           <h1 id={titleId} className="mt-1 text-xl font-bold text-[#0c1e21]">
-            {isChinese ? "提交工厂热源与压力工况" : "Match Machinery to Plant Conditions"}
+            Match Machinery to Plant Conditions
           </h1>
         </div>
         <button
@@ -431,7 +395,6 @@ export function AssessmentDialog({
           idPrefix="modal-assess"
           defaultMachinery={defaultMachinery}
           defaultReference={defaultReference}
-          isChinese={isChinese}
         />
       </div>
     </dialog>

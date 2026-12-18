@@ -14,28 +14,22 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useSite } from "@/components/site-provider";
 import {
   MACHINERY_CATALOG,
   type MachineCategory,
   type MachineUnit,
 } from "@/data/boomtec-data";
 
-interface MachineryCatalogProps {
-  isChinese: boolean;
-  onSelectForAssessment: (modelName: string) => void;
-}
-
-const CATEGORY_TABS: { value: MachineCategory; en: string; zh: string }[] = [
-  { value: "all", en: "All Machinery", zh: "全部设备" },
-  { value: "orc", en: "ORC & Expanders", zh: "ORC 发电与膨胀机" },
-  { value: "compressor", en: "Vapor Compressors", zh: "蒸汽压缩机 (MVR)" },
-  { value: "exchanger", en: "Heat Exchangers", zh: "高效换热机组" },
+const CATEGORY_TABS: { value: MachineCategory; label: string }[] = [
+  { value: "all", label: "All Machinery" },
+  { value: "orc", label: "ORC & Expanders" },
+  { value: "compressor", label: "Vapor Compressors" },
+  { value: "exchanger", label: "Heat Exchangers" },
 ];
 
-export function MachineryCatalog({
-  isChinese,
-  onSelectForAssessment,
-}: MachineryCatalogProps) {
+export function MachineryCatalog() {
+  const { openAssessment } = useSite();
   const [activeTab, setActiveTab] = useState<MachineCategory>("all");
   const [selectedSpecUnit, setSelectedSpecUnit] = useState<MachineUnit | null>(
     null
@@ -86,24 +80,20 @@ export function MachineryCatalog({
       aria-labelledby="equipment-heading"
       className="relative border-b border-slate-200 bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
-              {isChinese ? "核心工业装备" : "EQUIPMENT LINEUP"}
+              EQUIPMENT LINEUP
             </p>
             <h2
               id="equipment-heading"
               className="mt-2.5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
             >
-              {isChinese
-                ? "面向严苛工业工况设计的模块化撬装主机"
-                : "Modular recovery machinery built for continuous plant duty."}
+              Modular recovery machinery built for continuous plant duty.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              {isChinese
-                ? "每台机组均按热源温度、允许压降及防爆等级预制撬装并完成出厂联调测试。"
-                : "Pre-engineered, factory-tested skids matched to source enthalpy, pressure boundary, and turnaround constraints."}
+              Pre-engineered, factory-tested skids matched to source enthalpy, pressure boundary, and turnaround constraints.
             </p>
           </div>
 
@@ -119,21 +109,19 @@ export function MachineryCatalog({
                   value={tab.value}
                   className="min-h-10 flex-1 rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-600 transition-all data-active:bg-white data-active:text-slate-950 data-active:shadow-xs sm:flex-none sm:text-sm"
                 >
-                  {isChinese ? tab.zh : tab.en}
+                  {tab.label}
                 </TabsTrigger>
               ))}
             </TabsList>
           </Tabs>
         </div>
 
-        {/* Machinery Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {filteredUnits.map((unit) => (
             <article
               key={unit.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/40 hover:shadow-lg"
             >
-              {/* Product visual */}
               <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                 <Image
                   src={unit.image}
@@ -169,7 +157,6 @@ export function MachineryCatalog({
                 </div>
               </div>
 
-              {/* Card Content */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <h3 className="text-xl font-bold tracking-tight text-slate-950">
@@ -179,12 +166,11 @@ export function MachineryCatalog({
                     {unit.tagline}
                   </p>
 
-                  {/* Key Thermodynamic Spec Matrix */}
                   <dl className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5">
                     <div className="space-y-0.5">
                       <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         <Zap className="size-3.5 text-teal-700" aria-hidden="true" />
-                        <span>{isChinese ? "装机/处理规模" : "Capacity"}</span>
+                        <span>Capacity</span>
                       </dt>
                       <dd className="font-mono text-sm font-semibold text-slate-900">
                         {unit.capacityRange}
@@ -193,7 +179,7 @@ export function MachineryCatalog({
                     <div className="space-y-0.5">
                       <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         <Thermometer className="size-3.5 text-amber-600" aria-hidden="true" />
-                        <span>{isChinese ? "热源温度带" : "Thermal Band"}</span>
+                        <span>Thermal Band</span>
                       </dt>
                       <dd className="font-mono text-sm font-semibold text-slate-900">
                         {unit.tempRange}
@@ -202,7 +188,7 @@ export function MachineryCatalog({
                     <div className="space-y-0.5">
                       <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         <Gauge className="size-3.5 text-teal-700" aria-hidden="true" />
-                        <span>{isChinese ? "设计压力" : "Design Pressure"}</span>
+                        <span>Design Pressure</span>
                       </dt>
                       <dd className="font-mono text-sm font-semibold text-slate-900">
                         {unit.pressureRating}
@@ -211,7 +197,7 @@ export function MachineryCatalog({
                     <div className="space-y-0.5">
                       <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         <Maximize2 className="size-3.5 text-slate-600" aria-hidden="true" />
-                        <span>{isChinese ? "撬装尺寸" : "Skid Footprint"}</span>
+                        <span>Skid Footprint</span>
                       </dt>
                       <dd className="font-mono text-sm font-semibold text-slate-900">
                         {unit.footprint}
@@ -220,7 +206,6 @@ export function MachineryCatalog({
                   </dl>
                 </div>
 
-                {/* Actions */}
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
                   <button
                     type="button"
@@ -228,14 +213,14 @@ export function MachineryCatalog({
                     className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-teal-700"
                   >
                     <FileSpreadsheet className="size-4 text-teal-700" aria-hidden="true" />
-                    <span>{isChinese ? "查看技术参数" : "Technical Datasheet"}</span>
+                    <span>Technical Datasheet</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => onSelectForAssessment(unit.model)}
+                    onClick={() => openAssessment(unit.model)}
                     className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#1e8a8a] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#166e6e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e8a8a]"
                   >
-                    <span>{isChinese ? "匹配该机型" : "Assess Fit"}</span>
+                    <span>Assess Fit</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -245,7 +230,6 @@ export function MachineryCatalog({
         </div>
       </div>
 
-      {/* Native <dialog> Technical Datasheet Modal */}
       <dialog
         ref={specDialogRef}
         aria-labelledby={specTitleId}
@@ -344,7 +328,7 @@ export function MachineryCatalog({
 
               <div>
                 <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-                  {isChinese ? "机械与控制亮点" : "Engineering Highlights"}
+                  Engineering Highlights
                 </h2>
                 <ul className="mt-3 space-y-2.5">
                   {selectedSpecUnit.highlights.map((item) => (
@@ -368,22 +352,18 @@ export function MachineryCatalog({
                   onClick={() => specDialogRef.current?.close()}
                   className="min-h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
-                  {isChinese ? "关闭" : "Close"}
+                  Close
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     const model = selectedSpecUnit.model;
                     specDialogRef.current?.close();
-                    onSelectForAssessment(model);
+                    openAssessment(model);
                   }}
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1e8a8a] px-5 text-sm font-semibold text-white hover:bg-[#166e6e]"
                 >
-                  <span>
-                    {isChinese
-                      ? `针对 ${selectedSpecUnit.model} 提交工况评估`
-                      : `Request Assessment for ${selectedSpecUnit.model}`}
-                  </span>
+                  <span>Request Assessment for {selectedSpecUnit.model}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
               </div>

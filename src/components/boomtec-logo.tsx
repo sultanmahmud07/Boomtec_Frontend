@@ -61,11 +61,10 @@ export function BoomtecLogo({ inverted = false, className = "" }: BoomtecLogoPro
         <circle cx="20" cy="20" r="2.2" fill="#1e8a8a" />
       </svg>
       <span
-        className={`text-[1.45rem] font-extrabold tracking-tight leading-none ${
-          inverted ? "text-white" : "text-[#0c1e21]"
-        }`}
+        className={`text-[1.45rem] font-extrabold tracking-tight leading-none ${inverted ? "text-white" : "text-[#0c1e21]"
+          }`}
       >
-        boom<span className="text-[#1e8a8a]">tec</span>
+        Boom<span className="text-[#1e8a8a]">tec</span>
       </span>
     </span>
   );

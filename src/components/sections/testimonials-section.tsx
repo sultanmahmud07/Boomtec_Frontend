@@ -21,11 +21,11 @@ export function TestimonialsSection() {
   };
 
   return (
-    <div className="px-2 pt-6 sm:px-4">
-      <section
-        aria-labelledby="testimonial-heading"
-        className="relative mx-auto max-w-[1400px] rounded-[12px] bg-[#d8e5e5] px-5 pt-12 pb-16 sm:px-8 lg:px-14"
-      >
+    <section
+      aria-labelledby="testimonial-heading"
+      className="relative w-full bg-[#d8e5e5] pt-16 pb-16"
+    >
+        <div className="site-container">
         <div className="-mt-16 mb-10 flex justify-center">
           <h2
             id="testimonial-heading"
@@ -125,7 +125,7 @@ export function TestimonialsSection() {
             </div>
           </div>
         </div>
+        </div>
       </section>
-    </div>
   );
 }

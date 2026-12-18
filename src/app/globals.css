@@ -89,16 +89,19 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     font-family: var(--font-mona-sans), system-ui, sans-serif;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
+
   body {
     background-color: var(--tj-color-grey-1);
     color: var(--tj-color-text-body);
     @apply antialiased selection:bg-[#1e8a8a]/20 selection:text-[#0c1e21];
   }
+
   h1,
   h2,
   h3,
@@ -107,6 +110,29 @@
   h6 {
     color: var(--tj-color-heading-primary);
     letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+
+  /* Common website container managing identical margins/padding everywhere */
+  .site-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-inline: 2rem;
+    }
   }
 }
 
@@ -157,6 +183,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -166,6 +193,7 @@
   0% {
     transform: translateY(0%);
   }
+
   100% {
     transform: translateY(-50%);
   }
@@ -191,8 +219,29 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes bexon-icon-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(-10px) scale(1.06);
+  }
+
+  55% {
+    transform: translateY(0) scale(0.97);
+  }
+
+  78% {
+    transform: translateY(-5px) scale(1.02);
   }
 }
 
@@ -200,14 +249,49 @@
   animation: bexon-spin-slow 16s linear infinite;
 }
 
+.group:hover .bexon-hover-bounce {
+  animation: bexon-icon-bounce 0.8s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+/* Native CSS Scroll-Driven Parallax for AboutProgressSection image */
+@keyframes about-image-parallax {
+  from {
+    transform: translate3d(0, -8%, 0) scale(1.18);
+  }
+  to {
+    transform: translate3d(0, 8%, 0) scale(1.18);
+  }
+}
+
+.about-parallax-layer {
+  transform: translate3d(0, 0, 0) scale(1.18);
+  will-change: transform;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .about-parallax-wrap {
+    view-timeline: --about-parallax;
+  }
+
+  .about-parallax-layer {
+    animation: about-image-parallax linear both;
+    animation-timeline: --about-parallax;
+    animation-range: entry 0% exit 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   .animate-bexon-marquee,
   .animate-bexon-marquee-vertical,
-  .animate-bexon-spin-slow {
+  .animate-bexon-spin-slow,
+  .group:hover .bexon-hover-bounce,
+  .about-parallax-layer {
     animation: none;
+    transform: none;
   }
 }
 
@@ -340,6 +424,7 @@ dialog.boomtec-modal[open]::backdrop {
     0% {
       --drawer-backdrop: 0;
     }
+
     100% {
       --drawer-backdrop: 1;
     }
@@ -347,6 +432,7 @@ dialog.boomtec-modal[open]::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   dialog.boomtec-modal,
   dialog.boomtec-modal::backdrop {
     transition: none;

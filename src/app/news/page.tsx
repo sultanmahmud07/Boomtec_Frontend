@@ -12,7 +12,7 @@ export default function NewsPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-[1320px] px-4 py-16 text-sm text-[#364e52]">
+        <div className="site-container py-16 text-sm text-[#364e52]">
           Loading dispatches...
         </div>
       }

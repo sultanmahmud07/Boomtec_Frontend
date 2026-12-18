@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import {
   Box,
   CheckCircle2,
@@ -10,11 +10,9 @@ import {
   Quote,
 } from "lucide-react";
 import { BexonButton } from "@/components/bexon-button";
-import { useSite } from "@/components/site-provider";
 import { MACHINERY_CATALOG, TESTIMONIALS } from "@/data/boomtec-data";
 
 export function ContactFeedbackSection() {
-  const { isChinese } = useSite();
   const uid = useId();
 
   const [fullName, setFullName] = useState("");
@@ -26,7 +24,17 @@ export function ContactFeedbackSection() {
   const [submitted, setSubmitted] = useState(false);
 
   const [feedbackIdx, setFeedbackIdx] = useState(0);
-  const currentFeedback = TESTIMONIALS[feedbackIdx];
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setFeedbackIdx((prev) =>
+        prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
+      );
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPaused, feedbackIdx]);
 
   const handlePrev = () => {
     setFeedbackIdx((prev) =>
@@ -43,19 +51,11 @@ export function ContactFeedbackSection() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !phone.trim() || !message.trim()) {
-      setErrorMsg(
-        isChinese
-          ? "请填写所有带 * 的必填字段。"
-          : "Please complete all required fields marked with *."
-      );
+      setErrorMsg("Please complete all required fields marked with *.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErrorMsg(
-        isChinese
-          ? "请输入有效的邮箱地址。"
-          : "Please enter a valid email address."
-      );
+      setErrorMsg("Please enter a valid email address.");
       return;
     }
     setErrorMsg("");
@@ -74,7 +74,6 @@ export function ContactFeedbackSection() {
       aria-labelledby="get-in-touch-heading"
       className="relative overflow-hidden border-b border-white/10 bg-[#0c1e21] py-16 text-white sm:py-20 lg:py-24"
     >
-      {/* Ambient Radial Teal Glows matching reference background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 left-1/4 size-[32rem] rounded-full bg-[#1e8a8a]/22 blur-[120px]"
@@ -84,7 +83,6 @@ export function ContactFeedbackSection() {
         className="pointer-events-none absolute top-0 right-0 size-[28rem] rounded-full bg-[#1e8a8a]/15 blur-[120px]"
       />
 
-      {/* Subtle Curved Contour Line Accents (top-left & bottom-right) */}
       <svg
         aria-hidden="true"
         viewBox="0 0 400 400"
@@ -116,20 +114,19 @@ export function ContactFeedbackSection() {
         ))}
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="site-container relative z-10">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: GET IN TOUCH / Drop us a Line Here. */}
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded border border-dashed border-[#1e8a8a]/55 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1e8a8a]">
               <Box className="size-3.5 fill-[#1e8a8a]/20" aria-hidden="true" />
-              <span>{isChinese ? "联系我们" : "GET IN TOUCH"}</span>
+              <span>GET IN TOUCH</span>
             </div>
 
             <h2
               id="get-in-touch-heading"
               className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.95rem] lg:leading-[1.12]"
             >
-              {isChinese ? "在此提交您的工况留言。" : "Drop us a Line Here."}
+              Drop us a Line Here.
             </h2>
 
             {submitted ? (
@@ -145,12 +142,11 @@ export function ContactFeedbackSection() {
                   />
                   <div>
                     <h3 className="text-lg font-semibold text-white">
-                      {isChinese ? "消息已发送" : "Message Sent Successfully"}
+                      Message Sent Successfully
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#a9b8b8]">
-                      {isChinese
-                        ? `感谢 ${fullName}，Boomtec 工程团队将在 2 个工作日内联系 ${email}。`
-                        : `Thank you, ${fullName}. Boomtec engineering will review your inquiry and follow up via ${email}.`}
+                      Thank you, {fullName}. Boomtec engineering will review your
+                      inquiry and follow up via {email}.
                     </p>
                     <button
                       type="button"
@@ -160,7 +156,7 @@ export function ContactFeedbackSection() {
                       }}
                       className="mt-4 inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-xs font-semibold text-white hover:border-[#1e8a8a] hover:bg-[#1e8a8a]"
                     >
-                      {isChinese ? "发送另一条消息" : "Send another message"}
+                      Send another message
                     </button>
                   </div>
                 </div>
@@ -178,11 +174,8 @@ export function ContactFeedbackSection() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <label
-                      htmlFor={nameId}
-                      className="text-xs font-medium text-[#a9b8b8]"
-                    >
-                      {isChinese ? "联系人姓名 *" : "Full Name *"}
+                    <label htmlFor={nameId} className="text-xs font-medium text-[#a9b8b8]">
+                      Full Name *
                     </label>
                     <input
                       id={nameId}
@@ -197,11 +190,8 @@ export function ContactFeedbackSection() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label
-                      htmlFor={emailId}
-                      className="text-xs font-medium text-[#a9b8b8]"
-                    >
-                      {isChinese ? "工作邮箱 *" : "Email Address *"}
+                    <label htmlFor={emailId} className="text-xs font-medium text-[#a9b8b8]">
+                      Email Address *
                     </label>
                     <input
                       id={emailId}
@@ -219,11 +209,8 @@ export function ContactFeedbackSection() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <label
-                      htmlFor={phoneId}
-                      className="text-xs font-medium text-[#a9b8b8]"
-                    >
-                      {isChinese ? "联系电话 *" : "Phone number *"}
+                    <label htmlFor={phoneId} className="text-xs font-medium text-[#a9b8b8]">
+                      Phone number *
                     </label>
                     <input
                       id={phoneId}
@@ -239,11 +226,8 @@ export function ContactFeedbackSection() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label
-                      htmlFor={optionId}
-                      className="text-xs font-medium text-[#a9b8b8]"
-                    >
-                      {isChinese ? "选择设备路线" : "Choose an option"}
+                    <label htmlFor={optionId} className="text-xs font-medium text-[#a9b8b8]">
+                      Choose an option
                     </label>
                     <div className="relative">
                       <select
@@ -254,7 +238,7 @@ export function ContactFeedbackSection() {
                         className="min-h-12 w-full appearance-none rounded-[8px] border border-white/10 bg-white/[0.06] px-4 pr-10 text-[max(1rem,1em)] text-white focus:border-[#1e8a8a] focus:outline-none"
                       >
                         <option value="" className="bg-[#0c1e21] text-[#a9b8b8]">
-                          {isChinese ? "请选择机型" : "Choose an option"}
+                          Choose an option
                         </option>
                         {MACHINERY_CATALOG.map((unit) => (
                           <option
@@ -275,11 +259,8 @@ export function ContactFeedbackSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor={msgId}
-                    className="text-xs font-medium text-[#a9b8b8]"
-                  >
-                    {isChinese ? "工况描述 *" : "Message here... *"}
+                  <label htmlFor={msgId} className="text-xs font-medium text-[#a9b8b8]">
+                    Message here... *
                   </label>
                   <textarea
                     id={msgId}
@@ -294,65 +275,81 @@ export function ContactFeedbackSection() {
 
                 <div className="pt-1">
                   <BexonButton type="submit" variant="primary">
-                    {isChinese ? "发送消息" : "Send Message"}
+                    Send Message
                   </BexonButton>
                 </div>
               </form>
             )}
           </div>
 
-          {/* Right Column: Client Feedback (4.8/out of 200) Card */}
           <div className="lg:col-span-6">
-            <div className="flex flex-col justify-between rounded-[12px] border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-10">
-              <div>
-                <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
-                  Client Feedback (4.8/
-                  <span className="text-[#a9b8b8]">out of 200</span>)
-                </h3>
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+              className="relative flex flex-col justify-between rounded-[12px] border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-10"
+            >
+              <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
+                Client Feedback (4.8/
+                <span className="text-[#a9b8b8]">out of 200</span>)
+              </h3>
 
-                <Quote
-                  className="mt-7 size-12 fill-[#1e8a8a]/25 text-[#1e8a8a]"
-                  aria-hidden="true"
-                />
+              {/* Smooth Horizontal Sliding Viewport */}
+              <div className="overflow-hidden">
+                <div
+                  className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  style={{ transform: `translateX(-${feedbackIdx * 100}%)` }}
+                >
+                  {TESTIMONIALS.map((item) => (
+                    <div key={item.id} className="w-full shrink-0">
+                      <Quote
+                        className="mt-7 size-12 fill-[#1e8a8a]/25 text-[#1e8a8a]"
+                        aria-hidden="true"
+                      />
 
-                <blockquote className="mt-6 min-h-[8.5rem] text-base leading-relaxed text-white/90 sm:text-lg">
-                  {currentFeedback.quote}
-                </blockquote>
+                      <blockquote className="mt-6 min-h-[8.5rem] text-base leading-relaxed text-white/90 sm:text-lg">
+                        {item.quote}
+                      </blockquote>
+
+                      <div className="mt-8 flex items-center justify-between gap-4 border-t border-dashed border-white/15 pt-6 pr-28">
+                        <div className="flex items-center gap-3.5">
+                          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#1e8a8a] font-mono text-sm font-bold text-white">
+                            {item.initials}
+                          </span>
+                          <div>
+                            <p className="text-base font-semibold text-white">
+                              {item.name}
+                            </p>
+                            <p className="text-xs text-[#a9b8b8]">
+                              {item.role}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-8 flex items-center justify-between gap-4 border-t border-dashed border-white/15 pt-6">
-                <div className="flex items-center gap-3.5">
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#1e8a8a] font-mono text-sm font-bold text-white">
-                    {currentFeedback.initials}
-                  </span>
-                  <div>
-                    <p className="text-base font-semibold text-white">
-                      {currentFeedback.name}
-                    </p>
-                    <p className="text-xs text-[#a9b8b8]">
-                      {currentFeedback.role}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Previous client feedback"
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#1e8a8a] hover:bg-[#1e8a8a]"
-                  >
-                    <ChevronLeft className="size-4.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Next client feedback"
-                    className="inline-flex size-11 items-center justify-center rounded-full bg-[#1e8a8a] text-white transition-colors hover:bg-[#166e6e]"
-                  >
-                    <ChevronRight className="size-4.5" aria-hidden="true" />
-                  </button>
-                </div>
+              {/* Stationary Arrow Controls */}
+              <div className="absolute right-7 bottom-7 z-10 flex items-center gap-2.5 sm:right-10 sm:bottom-10">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous client feedback"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#1e8a8a] hover:bg-[#1e8a8a]"
+                >
+                  <ChevronLeft className="size-4.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next client feedback"
+                  className="inline-flex size-11 items-center justify-center rounded-full bg-[#1e8a8a] text-white transition-colors hover:bg-[#166e6e]"
+                >
+                  <ChevronRight className="size-4.5" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

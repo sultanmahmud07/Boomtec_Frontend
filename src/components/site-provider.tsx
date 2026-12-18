@@ -4,22 +4,15 @@ import React, { createContext, useCallback, useContext, useState } from "react";
 import { AssessmentDialog } from "@/components/assessment-dialog";
 
 interface SiteContextValue {
-  isChinese: boolean;
-  toggleLanguage: () => void;
   openAssessment: (machinery?: string, reference?: string) => void;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
-  const [isChinese, setIsChinese] = useState(false);
   const [assessmentOpen, setAssessmentOpen] = useState(false);
   const [selectedMachinery, setSelectedMachinery] = useState("");
   const [selectedReference, setSelectedReference] = useState("");
-
-  const toggleLanguage = useCallback(() => {
-    setIsChinese((prev) => !prev);
-  }, []);
 
   const openAssessment = useCallback((machinery = "", reference = "") => {
     setSelectedMachinery(machinery);
@@ -28,16 +21,13 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <SiteContext.Provider
-      value={{ isChinese, toggleLanguage, openAssessment }}
-    >
+    <SiteContext.Provider value={{ openAssessment }}>
       {children}
       <AssessmentDialog
         open={assessmentOpen}
         onClose={() => setAssessmentOpen(false)}
         defaultMachinery={selectedMachinery}
         defaultReference={selectedReference}
-        isChinese={isChinese}
       />
     </SiteContext.Provider>
   );

@@ -1,10 +1,7 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AtSign } from "lucide-react";
-import { useSite } from "@/components/site-provider";
 import { ENGINEERING_TEAM } from "@/data/boomtec-data";
 
 const SOCIAL_ICONS = [
@@ -27,51 +24,34 @@ const SOCIAL_ICONS = [
 ] as const;
 
 export function TeamSection() {
-  const { isChinese } = useSite();
-
   return (
     <section
       aria-labelledby="team-heading"
       className="bg-[#ecf0f0] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        {/* Centered Header matching Reference Image */}
+      <div className="site-container">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-[4px] bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1e8a8a] shadow-2xs">
-            {isChinese ? "核心工程团队" : "MEET OUR TEAM"}
+            MEET OUR TEAM
           </span>
 
           <h2
             id="team-heading"
             className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[#0c1e21] sm:text-4xl lg:text-[3.1rem] lg:leading-[1.12]"
           >
-            {isChinese ? (
-              <>
-                Boomtec 背后的{" "}
-                <span className="text-[#8ba0a3]">工程团队。</span>
-              </>
-            ) : (
-              <>
-                People Behind{" "}
-                <span className="text-[#8ba0a3]">Boomtec.</span>
-              </>
-            )}
+            People Behind <span className="text-[#8ba0a3]">Boomtec.</span>
           </h2>
         </div>
 
-        {/* 4-Column Portrait Cards */}
         <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {ENGINEERING_TEAM.map((member) => (
             <article key={member.id} className="group">
-              {/* Portrait Wrapper with Tilted Teal Accent Backdrop on Hover */}
               <div className="relative aspect-[4/4.65] w-full">
-                {/* Rotated Teal Card Behind */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 rounded-[10px] bg-[#1e8a8a] opacity-0 transition-all duration-300 ease-out group-hover:rotate-[3deg] group-hover:opacity-100"
                 />
 
-                {/* Portrait Container */}
                 <div className="relative z-10 size-full overflow-hidden rounded-[10px] bg-[#9db0b2]">
                   <Image
                     src={member.image}
@@ -81,7 +61,6 @@ export function TeamSection() {
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  {/* Dark Teal Hover Scrim + Centered Social Icons */}
                   <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-[#0c1e21]/72 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
                     {SOCIAL_ICONS.map((social) => (
                       <Link
@@ -104,7 +83,6 @@ export function TeamSection() {
                 </div>
               </div>
 
-              {/* Bottom Name + Role + @ Link */}
               <div className="mt-4 flex items-center justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-semibold tracking-tight text-[#0c1e21] transition-colors duration-200 group-hover:text-[#1e8a8a]">
@@ -116,7 +94,7 @@ export function TeamSection() {
                 <Link
                   href="/contact"
                   aria-label={`Contact ${member.name}`}
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[#364e52] transition-colors hover:bg-white hover:text-[#1e8a8a]"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[#364e52] transition-colors bg-white hover:text-[#1e8a8a]"
                 >
                   <AtSign className="size-4.5" aria-hidden="true" />
                 </Link>

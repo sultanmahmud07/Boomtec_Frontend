@@ -7,7 +7,7 @@ import { useSite } from "@/components/site-provider";
 import { HOME_FAQS } from "@/data/boomtec-data";
 
 export function FaqSection() {
-  const { isChinese, openAssessment } = useSite();
+  const { openAssessment } = useSite();
   const [openFaqId, setOpenFaqId] = useState<string>(HOME_FAQS[0].id);
 
   return (
@@ -15,9 +15,8 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="bg-[#ecf0f0] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Machinery Photo with Top-Left Title & Bottom-Right Notched Teal Callout */}
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-[12px] bg-[#0c1e21]">
               <Image
@@ -37,29 +36,16 @@ export function FaqSection() {
                   id="faq-heading"
                   className="text-3xl font-semibold tracking-tight text-white sm:text-4xl sm:leading-[1.12]"
                 >
-                  {isChinese
-                    ? "需要工程支持？从这里开始..."
-                    : "Need Help? Start Here..."}
+                  Need Help? Start Here...
                 </h2>
               </div>
 
-              {/* Bottom-Right Notched #1e8a8a Callout Box (framed in #ecf0f0) */}
               <div className="absolute right-0 bottom-0 z-10 w-[64%] max-w-[15.5rem] rounded-tl-[18px] bg-[#ecf0f0] pt-3 pl-3">
                 <div className="rounded-[10px] bg-[#1e8a8a] p-6 text-white shadow-sm">
                   <p className="text-lg font-semibold leading-snug text-white sm:text-xl">
-                    {isChinese ? (
-                      <>
-                        立即开始
-                        <br />
-                        免费工程通话?
-                      </>
-                    ) : (
-                      <>
-                        Get Started
-                        <br />
-                        Free Call?
-                      </>
-                    )}
+                    Get Started
+                    <br />
+                    Free Call?
                   </p>
 
                   <button
@@ -85,7 +71,6 @@ export function FaqSection() {
             </div>
           </div>
 
-          {/* Right Column: Smoothly Animated Teal-Active FAQ Accordion */}
           <div className="space-y-4 lg:col-span-7">
             {HOME_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
@@ -129,7 +114,6 @@ export function FaqSection() {
                     </span>
                   </button>
 
-                  {/* Smooth CSS Grid Row Collapse / Expand Animation */}
                   <div
                     id={panelId}
                     role="region"

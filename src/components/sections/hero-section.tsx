@@ -9,47 +9,32 @@ import { useSite } from "@/components/site-provider";
 const HERO_SLIDES = [
   {
     id: "slide-1",
-    line1En: "Engineering Routes",
-    line2En: "for Real Industry.",
-    line1Zh: "专为真实工业工况",
-    line2Zh: "打造的回收路线。",
-    descEn:
-      "Selected public references from Chinese industrial applications matching recovery routes to heat source, pressure, and process constraints.",
-    descZh:
-      "精选中国工业应用公开参考案例，将余热回收技术路线与热源、压力及工艺约束精准匹配。",
+    line1: "Engineering Routes",
+    line2: "for Real Industry.",
+    desc: "Selected public references from Chinese industrial applications matching recovery routes to heat source, pressure, and process constraints.",
     image: "/images/hero-plant.jpg",
     alt: "Boomtec industrial heat recovery piping network and turbine skid",
   },
   {
     id: "slide-2",
-    line1En: "Modular Recovery",
-    line2En: "Built for Duty.",
-    line1Zh: "模块化撬装主机",
-    line2Zh: "连续高可靠运行。",
-    descEn:
-      "Pre-assembled ORC turbine-generator skids engineered for continuous 24/7 operation under fluctuating industrial thermal loads.",
-    descZh:
-      "出厂前完成72小时联调的模块化 ORC 发电撬块，从容应对工业现场连续热负荷波动。",
+    line1: "Modular Recovery",
+    line2: "Built for Duty.",
+    desc: "Pre-assembled ORC turbine-generator skids engineered for continuous 24/7 operation under fluctuating industrial thermal loads.",
     image: "/images/orc-turbine-skid.jpg",
     alt: "Boomtec BT-ORC 2400 modular ORC turbine generator skid",
   },
   {
     id: "slide-3",
-    line1En: "Precision Thermal",
-    line2En: "Power & Steam.",
-    line1Zh: "精密蒸汽再压缩",
-    line2Zh: "赋能工业节能。",
-    descEn:
-      "Rotary screw vapor compressors and hybrid heat exchangers that turn low-grade flash steam back into plant process headers.",
-    descZh:
-      "双螺杆蒸汽压缩机与高效复合换热机组，将低品位乏汽重新升压并入工厂工艺管网。",
+    line1: "Precision Thermal",
+    line2: "Power & Steam.",
+    desc: "Rotary screw vapor compressors and hybrid heat exchangers that turn low-grade flash steam back into plant process headers.",
     image: "/images/steam-compressor-unit.jpg",
     alt: "Boomtec BT-MVR 1800 rotary screw steam compressor unit",
   },
 ] as const;
 
 export function HeroSection() {
-  const { isChinese, openAssessment } = useSite();
+  const { openAssessment } = useSite();
   const [heroSlideIdx, setHeroSlideIdx] = useState(0);
 
   const activeSlide = HERO_SLIDES[heroSlideIdx];
@@ -117,27 +102,23 @@ export function HeroSection() {
         <ChevronRight className="size-5" aria-hidden="true" />
       </button>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-12">
+      <div className="site-container relative z-10">
         <div className="max-w-2xl">
           <h1
             id="hero-heading"
             className="text-4xl font-semibold tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.65rem] lg:leading-[1.04]"
           >
-            <span className="block">
-              {isChinese ? activeSlide.line1Zh : activeSlide.line1En}
-            </span>
-            <span className="block text-white/55">
-              {isChinese ? activeSlide.line2Zh : activeSlide.line2En}
-            </span>
+            <span className="block">{activeSlide.line1}</span>
+            <span className="block text-white/55">{activeSlide.line2}</span>
           </h1>
 
           <p className="mt-5 max-w-md text-sm leading-relaxed text-[#a9b8b8] sm:text-base">
-            {isChinese ? activeSlide.descZh : activeSlide.descEn}
+            {activeSlide.desc}
           </p>
 
           <div className="mt-8">
             <BexonButton onClick={() => openAssessment()} variant="primary">
-              {isChinese ? "立即开始评估" : "Get Started"}
+              Get Started
             </BexonButton>
           </div>
         </div>
@@ -155,7 +136,7 @@ export function HeroSection() {
                   key={slide.id}
                   type="button"
                   onClick={() => setHeroSlideIdx(idx)}
-                  aria-label={`Show slide ${idx + 1}: ${slide.line1En}`}
+                  aria-label={`Show slide ${idx + 1}: ${slide.line1}`}
                   aria-pressed={active}
                   className={`relative size-16 overflow-hidden rounded-lg border-2 transition-all duration-300 sm:size-20 ${
                     active

@@ -10,7 +10,6 @@ import {
   Factory,
   Flame,
   Gauge,
-  Globe,
   Layers,
   Menu,
   Search,
@@ -30,7 +29,6 @@ import {
 
 interface DropdownItem {
   title: string;
-  titleZh: string;
   href: string;
   icon: React.ReactNode;
 }
@@ -39,65 +37,55 @@ const DROPDOWNS: Record<string, DropdownItem[]> = {
   "/equipment": [
     {
       title: "BT-ORC 2400 Turbine Skid",
-      titleZh: "BT-ORC 2400 有机朗肯循环机组",
       href: "/equipment#equipment",
       icon: <Cpu className="size-4" aria-hidden="true" />,
     },
     {
       title: "BT-MVR 1800 Screw Compressor",
-      titleZh: "BT-MVR 1800 螺杆蒸汽压缩机",
       href: "/equipment#equipment",
       icon: <Wind className="size-4" aria-hidden="true" />,
     },
     {
       title: "BT-PHE 4500 Hybrid Exchanger",
-      titleZh: "BT-PHE 4500 高压复合换热撬",
       href: "/equipment#equipment",
       icon: <Flame className="size-4" aria-hidden="true" />,
     },
     {
       title: "BT-EXP 950 Steam Expander",
-      titleZh: "BT-EXP 950 背压蒸汽膨胀机",
       href: "/equipment#equipment",
       icon: <Gauge className="size-4" aria-hidden="true" />,
     },
   ],
-  "/projects": [
+  "/#projects": [
     {
       title: "Petrochemical Recovery",
-      titleZh: "石化余热回收参考",
-      href: "/projects",
+      href: "/#projects",
       icon: <Factory className="size-4" aria-hidden="true" />,
     },
     {
       title: "Chemical MVR Crystallizer",
-      titleZh: "化工 MVR 蒸发结晶",
-      href: "/projects",
+      href: "/#projects",
       icon: <Settings2 className="size-4" aria-hidden="true" />,
     },
     {
       title: "Metallurgy & Paper Plants",
-      titleZh: "冶金与造纸余能利用",
-      href: "/projects",
+      href: "/#projects",
       icon: <Layers className="size-4" aria-hidden="true" />,
     },
   ],
   "/platforms": [
     {
       title: "Thermodynamic Audit",
-      titleZh: "热力学与压降边界审计",
       href: "/platforms",
       icon: <Gauge className="size-4" aria-hidden="true" />,
     },
     {
       title: "Modular Skid Fabrication",
-      titleZh: "模块化撬装制造与联调",
       href: "/platforms",
       icon: <ShieldCheck className="size-4" aria-hidden="true" />,
     },
     {
       title: "SCADA & DCS Telemetry",
-      titleZh: "SCADA 与 DCS 遥测接入",
       href: "/platforms",
       icon: <Cpu className="size-4" aria-hidden="true" />,
     },
@@ -107,7 +95,7 @@ const DROPDOWNS: Record<string, DropdownItem[]> = {
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const { isChinese, toggleLanguage, openAssessment } = useSite();
+  const { openAssessment } = useSite();
 
   const isHome = pathname === "/";
 
@@ -130,7 +118,6 @@ export function SiteHeader() {
     searchOpenRef.current = searchOpen;
   }, [searchOpen]);
 
-  // Smooth scroll-direction visibility (hide slowly on scroll down, show smoothly on scroll up)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -274,7 +261,7 @@ export function SiteHeader() {
     ).map((r) => ({
       title: r.title,
       subtitle: `${r.sector} · ${r.region}`,
-      href: "/projects",
+      href: "/#projects",
     }));
 
     return [...machines, ...refs].slice(0, 5);
@@ -294,7 +281,8 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
+      : !href.startsWith("/#") &&
+        (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <>
@@ -309,8 +297,7 @@ export function SiteHeader() {
             : "border-b border-[#c9d1d1] bg-white/95 text-[#0c1e21] shadow-sm backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto flex h-[4.75rem] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Brand Logo */}
+        <div className="site-container flex h-[4.75rem] items-center justify-between gap-4">
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
@@ -320,7 +307,7 @@ export function SiteHeader() {
             <BoomtecLogo inverted={isGlassTransparent} />
           </Link>
 
-          {/* Desktop Navigation (Present Menu with Bexon-style Dropdowns) */}
+          {/* Desktop Navigation */}
           <nav aria-label="Primary" className="hidden items-center lg:flex">
             <ul className="flex items-center gap-0.5 xl:gap-1">
               <li>
@@ -337,7 +324,7 @@ export function SiteHeader() {
                         : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
                   }`}
                 >
-                  {isChinese ? "首页" : "Home"}
+                  Home
                 </Link>
               </li>
 
@@ -367,7 +354,7 @@ export function SiteHeader() {
                               : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
                         }`}
                       >
-                        <span>{isChinese ? item.labelZh : item.label}</span>
+                        <span>{item.label}</span>
                         {subItems && (
                           <ChevronDown
                             className={`size-3.5 transition-transform duration-200 ${
@@ -379,7 +366,6 @@ export function SiteHeader() {
                       </Link>
                     </div>
 
-                    {/* Bexon Style White Card Dropdown (Reference Image 2) */}
                     {subItems && dropdownOpen && (
                       <div className="absolute top-full left-0 z-50 pt-2">
                         <ul className="w-[18.5rem] divide-y divide-[#ecf0f0] overflow-hidden rounded-xl border border-[#c9d1d1]/70 bg-white p-1.5 shadow-2xl">
@@ -394,7 +380,7 @@ export function SiteHeader() {
                                   <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d8e5e5] to-[#ecf0f0] text-[#1e8a8a] transition-colors group-hover:bg-[#1e8a8a] group-hover:from-[#1e8a8a] group-hover:to-[#1e8a8a] group-hover:text-white">
                                     {sub.icon}
                                   </span>
-                                  <span>{isChinese ? sub.titleZh : sub.title}</span>
+                                  <span>{sub.title}</span>
                                 </span>
                                 <ArrowUpRight
                                   className="size-4 text-[#1e8a8a] opacity-0 transition-opacity group-hover:opacity-100"
@@ -412,9 +398,8 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          {/* Desktop Right Controls (Reference Image 1 & 7) */}
+          {/* Desktop Right Controls */}
           <div className="hidden items-center gap-3 lg:flex">
-            {/* Circular Search Toggle */}
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -434,10 +419,9 @@ export function SiteHeader() {
             </button>
 
             <BexonButton onClick={() => openAssessment()} variant="primary">
-              {isChinese ? "申请评估" : "Let's Talk"}
+              Let&apos;s Talk
             </BexonButton>
 
-            {/* 3-line Offcanvas Trigger */}
             <button
               type="button"
               onClick={openDrawer}
@@ -454,7 +438,7 @@ export function SiteHeader() {
             </button>
           </div>
 
-          {/* Mobile Menu Trigger (Teal Rounded Square Button, Reference Image 5) */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
               type="button"
@@ -485,7 +469,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Frosted Search Overlay Bar (Reference Image 3) */}
+        {/* Frosted Search Overlay Bar */}
         <div
           className={`overflow-hidden transition-all duration-300 ease-out ${
             searchOpen
@@ -507,11 +491,7 @@ export function SiteHeader() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  isChinese
-                    ? "输入设备型号或工况关键词并回车..."
-                    : "Type Words and Hit Enter"
-                }
+                placeholder="Type Words and Hit Enter"
                 className="min-h-14 flex-1 bg-transparent px-5 text-[max(1rem,1em)] text-[#0c1e21] placeholder:text-[#67787a] focus:outline-none"
               />
               <button
@@ -551,10 +531,8 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Top Spacer ONLY for non-root pages so fixed header never overlaps subpage headings */}
       {!isHome && <div className="h-[4.75rem]" aria-hidden="true" />}
 
-      {/* Offcanvas / Mobile Drawer (Reference Images 4 & 6) */}
       <dialog
         ref={drawerRef}
         id="boomtec-mobile-drawer"
@@ -593,7 +571,6 @@ export function SiteHeader() {
                 </button>
               </div>
 
-              {/* Desktop Tagline + Search Now! (Reference Image 4) */}
               <div className="mt-6 hidden lg:block">
                 <p className="text-sm leading-relaxed text-[#a9b8b8]">
                   Developing engineered thermal recovery routes and heavy industrial machinery matched to real plant pressure and operating limits.
@@ -626,7 +603,6 @@ export function SiteHeader() {
                 </div>
               </div>
 
-              {/* Mobile Accordion Nav (Reference Image 6) */}
               <ul className="mt-4 divide-y divide-white/10 lg:hidden">
                 <li>
                   <Link
@@ -634,7 +610,7 @@ export function SiteHeader() {
                     onClick={() => closeDrawer()}
                     className="flex min-h-12 items-center justify-between text-base font-medium text-white hover:text-[#1e8a8a]"
                   >
-                    <span>{isChinese ? "首页" : "Home"}</span>
+                    <span>Home</span>
                   </Link>
                 </li>
                 {NAV_LINKS.map((item) => {
@@ -648,7 +624,7 @@ export function SiteHeader() {
                           onClick={() => closeDrawer()}
                           className="flex-1 py-3 text-base font-medium text-white hover:text-[#1e8a8a]"
                         >
-                          {isChinese ? item.labelZh : item.label}
+                          {item.label}
                         </Link>
                         {subItems && (
                           <button
@@ -678,7 +654,7 @@ export function SiteHeader() {
                                 onClick={() => closeDrawer()}
                                 className="block rounded py-2 text-sm text-[#a9b8b8] hover:text-white"
                               >
-                                {isChinese ? sub.titleZh : sub.title}
+                                {sub.title}
                               </Link>
                             </li>
                           ))}
@@ -689,7 +665,6 @@ export function SiteHeader() {
                 })}
               </ul>
 
-              {/* Contact Info (Shared in Reference Images 4 & 6) */}
               <div className="mt-8 space-y-4">
                 <h2 className="text-lg font-semibold text-white">Contact Info</h2>
                 <div className="space-y-3 text-sm">
@@ -718,32 +693,17 @@ export function SiteHeader() {
               </div>
             </div>
 
-            {/* Bottom Language + Social / CTA */}
-            <div className="mt-8 space-y-4 border-t border-white/10 pt-5">
-              <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    toggleLanguage();
-                    closeDrawer();
-                  }}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-semibold text-white hover:border-[#1e8a8a]"
-                >
-                  <Globe className="size-3.5 text-[#1e8a8a]" aria-hidden="true" />
-                  <span>{isChinese ? "English Site" : "Chinese Website"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeDrawer();
-                    setTimeout(() => openAssessment(), 180);
-                  }}
-                  className="inline-flex min-h-10 items-center rounded-full bg-[#1e8a8a] px-4 text-xs font-semibold text-white hover:bg-[#166e6e]"
-                >
-                  {isChinese ? "申请评估" : "Let's Talk"}
-                </button>
-              </div>
+            <div className="mt-8 border-t border-white/10 pt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  closeDrawer();
+                  setTimeout(() => openAssessment(), 180);
+                }}
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#1e8a8a] px-5 text-sm font-semibold text-white hover:bg-[#166e6e]"
+              >
+                Request Engineering Assessment
+              </button>
             </div>
           </nav>
         </div>

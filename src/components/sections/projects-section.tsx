@@ -1,44 +1,30 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { BexonButton } from "@/components/bexon-button";
-import { useSite } from "@/components/site-provider";
+import { AssessmentArrowButton } from "@/components/assessment-trigger";
 import { INDUSTRIAL_REFERENCES } from "@/data/boomtec-data";
 
 export function ProjectsSection() {
-  const { isChinese, openAssessment } = useSite();
-
   return (
-    <div className="px-2 sm:px-4">
-      <section
-        aria-labelledby="projects-home-heading"
-        className="mx-auto max-w-[1400px] overflow-hidden rounded-[12px] bg-[#0c1e21] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-14"
-      >
+    <section
+      id="projects"
+      aria-labelledby="projects-home-heading"
+      className="w-full overflow-hidden bg-[#0c1e21] py-16 text-white sm:py-20"
+    >
+      <div className="site-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <span className="bexon-eyebrow-dark">
               <Sparkles className="size-3.5 text-[#1e8a8a]" aria-hidden="true" />
-              <span>
-                {isChinese ? "典型工程参考" : "SELECTED APPLICATIONS"}
-              </span>
+              <span>SELECTED APPLICATIONS</span>
             </span>
             <h2
               id="projects-home-heading"
               className="mt-4 text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl lg:text-[3rem] lg:leading-[1.12]"
             >
-              {isChinese ? (
-                <>
-                  将您的厂区工况与{" "}
-                  <span className="text-[#1e8a8a]">中国工业参考对比。</span>
-                </>
-              ) : (
-                <>
-                  Compare Plant Conditions with{" "}
-                  <span className="text-[#1e8a8a]">China References.</span>
-                </>
-              )}
+              Compare Plant Conditions with{" "}
+              <span className="text-[#1e8a8a]">Industrial References.</span>
             </h2>
           </div>
 
@@ -46,8 +32,8 @@ export function ProjectsSection() {
             <p className="max-w-md text-sm leading-relaxed text-[#a9b8b8] lg:text-right">
               Drawn from Boomtec&apos;s public materials — illustrating how recovery routes match heat source, pressure, and process limits.
             </p>
-            <BexonButton href="/projects" variant="primary">
-              {isChinese ? "查看全部案例" : "Explore Projects"}
+            <BexonButton href="/equipment" variant="primary">
+              Explore Equipment
             </BexonButton>
           </div>
         </div>
@@ -77,9 +63,7 @@ export function ProjectsSection() {
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <h3 className="text-xl font-semibold text-white">
-                    {ref.title}
-                  </h3>
+                  <h3 className="text-xl font-semibold text-white">{ref.title}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#a9b8b8]">
                     {ref.heatSource}
                   </p>
@@ -92,25 +76,17 @@ export function ProjectsSection() {
                   <span className="font-mono text-xs font-semibold text-white">
                     {ref.thermalRecovery}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openAssessment(
-                        "",
-                        `Similar to ${ref.region} (${ref.sector}): ${ref.heatSource}`
-                      )
-                    }
-                    aria-label={`Compare route for ${ref.title}`}
+                  <AssessmentArrowButton
+                    ariaLabel={`Compare route for ${ref.title}`}
+                    reference={`Similar to ${ref.region} (${ref.sector}): ${ref.heatSource}`}
                     className="inline-flex size-10 items-center justify-center rounded-full border border-[#313d3d] bg-[#0c1e21] text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-[#1e8a8a] group-hover:bg-[#1e8a8a]"
-                  >
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </button>
+                  />
                 </div>
               </div>
             </article>
           ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

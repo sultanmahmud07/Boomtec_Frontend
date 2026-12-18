@@ -12,17 +12,15 @@ import { ContactFeedbackSection } from "@/components/sections/contact-feedback-s
 export function BoomtecHomepage() {
   return (
     <div>
-      <div className="space-y-4 pb-8">
-        <HeroSection />
-        <ClientsStripSection />
-        <ChooseSection />
-        <AboutProgressSection />
-        <ProjectsSection />
-        <TeamSection />
-        <ContactFeedbackSection />
-        <BlogSection />
-        <FaqSection />
-      </div>
+      <HeroSection />
+      <ClientsStripSection />
+      <ChooseSection />
+      <AboutProgressSection />
+      <ProjectsSection />
+      <TeamSection />
+      <ContactFeedbackSection />
+      <BlogSection />
+      <FaqSection />
     </div>
   );
 }

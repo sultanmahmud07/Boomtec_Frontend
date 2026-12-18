@@ -83,7 +83,6 @@ export interface NewsItem {
 export interface ChooseFeature {
   id: string;
   title: string;
-  titleZh: string;
   description: string;
   href: string;
   icon: "cog" | "award" | "users" | "headset";
@@ -114,12 +113,12 @@ export interface FaqEntry {
 }
 
 export const NAV_LINKS = [
-  { label: "Equipment", labelZh: "核心设备", href: "/equipment" },
-  { label: "Projects", labelZh: "工程案例", href: "/projects" },
-  { label: "Platforms", labelZh: "技术平台", href: "/platforms" },
-  { label: "About", labelZh: "关于我们", href: "/about" },
-  { label: "Contact", labelZh: "联系评估", href: "/contact" },
-  { label: "News", labelZh: "动态资讯", href: "/news" },
+  { label: "Equipment", href: "/equipment" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Platforms", href: "/platforms" },
+  { label: "About", href: "/about" },
+  { label: "News", href: "/news" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const HERO_METRICS = [
@@ -142,7 +141,6 @@ export const CHOOSE_FEATURES: ChooseFeature[] = [
   {
     id: "modular-skids",
     title: "Modular Skid Solutions",
-    titleZh: "模块化撬装方案",
     description:
       "Pre-piped, factory-tested turbine and compressor skids engineered to bolt cleanly into active industrial loops.",
     href: "/equipment",
@@ -151,7 +149,6 @@ export const CHOOSE_FEATURES: ChooseFeature[] = [
   {
     id: "certified-duty",
     title: "ASME & GB150 Certified",
-    titleZh: "权威压力容器认证",
     description:
       "Every vessel and rotor housing ships with complete radiographic NDT, hydro-test dossiers, and Zone 2 compliance.",
     href: "/about",
@@ -160,7 +157,6 @@ export const CHOOSE_FEATURES: ChooseFeature[] = [
   {
     id: "process-engineers",
     title: "Process Engineering Team",
-    titleZh: "资深热动工程团队",
     description:
       "Dedicated thermodynamics and rotating-machinery specialists match each cycle directly to your pressure limits.",
     href: "/platforms",
@@ -169,7 +165,6 @@ export const CHOOSE_FEATURES: ChooseFeature[] = [
   {
     id: "scada-support",
     title: "24/7 Telemetry Support",
-    titleZh: "全天候运维支持",
     description:
       "Real-time Modbus & OPC-UA vibration, bearing, and fouling telemetry keeps recovery output synchronized with DCS.",
     href: "/contact",
