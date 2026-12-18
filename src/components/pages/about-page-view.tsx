@@ -8,8 +8,6 @@ import { AboutChooseGrid } from "@/components/about-choose-grid";
 import { AboutCustomerSlider } from "@/components/about-customer-slider";
 import { ParallaxFrame } from "@/components/parallax-frame";
 import { TRUST_PARTNER_BADGES } from "@/data/boomtec-data";
-import { TeamSection } from "../sections/team-section";
-import { FaqSection } from "../sections/faq-section";
 
 export function AboutPageView() {
   return (
@@ -20,7 +18,7 @@ export function AboutPageView() {
         className="relative flex min-h-[15rem] w-full items-center justify-center overflow-hidden bg-[#0c1e21] px-4 py-12 text-center text-white sm:min-h-[18rem]"
       >
         <Image
-          src="/images/about-5.webp"
+          src="/images/hero-plant.jpg"
           alt=""
           fill
           priority
@@ -150,7 +148,7 @@ export function AboutPageView() {
               <div className="relative h-full min-h-[25rem] w-full overflow-hidden rounded-[12px] bg-[#0c1e21]">
                 <ParallaxFrame className="absolute inset-0">
                   <Image
-                    src="/images/testimonial-img.webp"
+                    src="/images/steam-compressor-unit.jpg"
                     alt="Boomtec steam compressor and recovery plant installation"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -202,9 +200,6 @@ export function AboutPageView() {
           </div>
         </div>
       </section>
-
-      <TeamSection />
-      <FaqSection />
     </div>
   );
 }
