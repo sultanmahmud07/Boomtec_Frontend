@@ -1,13 +1,28 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Box, ChevronRight, Home, Star } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Box,
+  ChevronRight,
+  Home,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 import { AboutProgressSection } from "@/components/sections/about-progress-section";
-import { AssessmentBexonButton } from "@/components/assessment-trigger";
+import { BexonButton } from "@/components/bexon-button";
+import {
+  AssessmentBexonButton,
+  AssessmentPlainButton,
+} from "@/components/assessment-trigger";
 import { AboutChooseGrid } from "@/components/about-choose-grid";
 import { AboutCustomerSlider } from "@/components/about-customer-slider";
 import { ParallaxFrame } from "@/components/parallax-frame";
-import { TRUST_PARTNER_BADGES } from "@/data/boomtec-data";
+import {
+  APPLICATION_FIELDS,
+  TRUST_PARTNER_BADGES,
+} from "@/data/boomtec-data";
 
 export function AboutPageView() {
   return (
@@ -90,6 +105,106 @@ export function AboutPageView() {
 
       {/* SECTION 2: GET TO KNOW US — Scroll-Moving Image + Glass Progress Card (Reference Image 2) */}
       <AboutProgressSection progressStyle="glass" />
+
+      {/* SECTION 2.5: APPLICATIONS — Eight Core Application Areas (Brochure P11) */}
+      <section
+        id="applications"
+        aria-labelledby="about-applications-heading"
+        className="relative overflow-hidden border-y border-[#c9d1d1]/70 bg-white py-16 sm:py-20"
+      >
+        {/* Subtle Decorative Diagonal Wedge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-[34rem] -rotate-[26deg] bg-[#d8e5e5]/55 sm:h-96 sm:w-[42rem]"
+        />
+
+        <div className="site-container relative z-10">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="bexon-eyebrow bg-[#ecf0f0]/80">
+                <Box
+                  className="size-3.5 fill-[#1e8a8a]/20 text-[#1e8a8a]"
+                  aria-hidden="true"
+                />
+                <span>APPLICATIONS</span>
+              </span>
+              <h2
+                id="about-applications-heading"
+                className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[#0c1e21] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
+              >
+                Applications Across{" "}
+                <span className="text-[#1e8a8a]">Eight Core Sectors.</span>
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-[#364e52]">
+                Eight application areas covering industrial energy saving, new
+                energy and power equipment.
+              </p>
+            </div>
+
+            <BexonButton href="/products" variant="primary" className="w-fit">
+              Explore Products
+            </BexonButton>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {APPLICATION_FIELDS.map((field) => (
+              <article
+                key={field.code}
+                className="group flex flex-col justify-between rounded-[12px] border border-[#c9d1d1] bg-[#ecf0f0]/40 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1e8a8a] hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center gap-3 border-b border-[#c9d1d1]/70 pb-4">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#d8e5e5] font-mono text-sm font-bold text-[#1e8a8a] transition-colors group-hover:bg-[#1e8a8a] group-hover:text-white">
+                      {field.code}
+                    </span>
+                    <h3 className="text-base font-semibold leading-snug text-[#0c1e21]">
+                      {field.title}
+                    </h3>
+                  </div>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-snug text-[#364e52]">
+                    {field.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#1e8a8a]"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={`/products/${field.productSlug}`}
+                  className="mt-5 inline-flex items-center justify-between gap-2 border-t border-[#c9d1d1]/60 pt-3.5 text-xs font-semibold text-[#0c1e21] transition-colors group-hover:text-[#1e8a8a]"
+                >
+                  <span>{field.matchedLabel}</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 rounded-[12px] border border-[#1e8a8a]/25 bg-[#d8e5e5]/45 px-5 py-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5 text-sm text-[#0c1e21] sm:items-center">
+              <ShieldCheck
+                className="mt-0.5 size-4.5 shrink-0 text-[#1e8a8a] sm:mt-0"
+                aria-hidden="true"
+              />
+              <span>
+                All of the above applications have delivery records; selection
+                can be customized by medium, parameters and site conditions.
+              </span>
+            </div>
+
+            <AssessmentPlainButton className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1e8a8a] transition-colors hover:text-[#0c1e21]">
+              <span>Request Custom Selection</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </AssessmentPlainButton>
+          </div>
+        </div>
+      </section>
 
       {/* SECTION 3: Light Standards Marquee with Centered Frosted Circle (Reference Image 3) */}
       <section

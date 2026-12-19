@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PlatformsPageView } from "@/components/pages/platforms-page-view";
 
 export const metadata: Metadata = {
-  title: "Platforms",
+  title: "Engineering Platforms",
   description:
-    "Boomtec four-stage engineering platform: thermodynamic boundary profiling, cycle selection, modular skid fabrication, and SCADA diagnostics.",
+    "Three Boomtec engineering platforms for conditions that need more than a standard package: Split-Type Axial ORC, Complex Steam Recovery, and Process-Gas Expansion.",
 };
 
 export default function PlatformsPage() {

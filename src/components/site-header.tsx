@@ -13,8 +13,6 @@ import {
   Layers,
   Menu,
   Search,
-  Settings2,
-  ShieldCheck,
   Wind,
   X,
 } from "lucide-react";
@@ -22,9 +20,9 @@ import { BoomtecLogo } from "@/components/boomtec-logo";
 import { BexonButton } from "@/components/bexon-button";
 import { useSite } from "@/components/site-provider";
 import {
-  INDUSTRIAL_REFERENCES,
   MACHINERY_CATALOG,
   NAV_LINKS,
+  PROJECT_CASES,
 } from "@/data/boomtec-data";
 
 interface DropdownItem {
@@ -34,60 +32,36 @@ interface DropdownItem {
 }
 
 const DROPDOWNS: Record<string, DropdownItem[]> = {
-  "/equipment": [
+  "/products": [
     {
-      title: "BT-ORC 2400 Turbine Skid",
-      href: "/equipment#equipment",
+      title: "Magnetic-Bearing ORC Turbine",
+      href: "/products/magnetic-bearing-orc-turbine",
       icon: <Cpu className="size-4" aria-hidden="true" />,
     },
     {
-      title: "BT-MVR 1800 Screw Compressor",
-      href: "/equipment#equipment",
-      icon: <Wind className="size-4" aria-hidden="true" />,
+      title: "Reaction Axial-Flow ORC",
+      href: "/products/reaction-axial-flow-orc-turbine",
+      icon: <Layers className="size-4" aria-hidden="true" />,
     },
     {
-      title: "BT-PHE 4500 Hybrid Exchanger",
-      href: "/equipment#equipment",
+      title: "Saturated Steam Turbines",
+      href: "/products/saturated-back-pressure-steam-turbine",
       icon: <Flame className="size-4" aria-hidden="true" />,
     },
     {
-      title: "BT-EXP 950 Steam Expander",
-      href: "/equipment#equipment",
+      title: "Natural Gas Turbo-Expander",
+      href: "/products/magnetic-bearing-natural-gas-turbine",
       icon: <Gauge className="size-4" aria-hidden="true" />,
     },
-  ],
-  "/#projects": [
     {
-      title: "Petrochemical Recovery",
-      href: "/#projects",
+      title: "Mag-Lev Air Compressors",
+      href: "/products/maglev-centrifugal-air-compressor",
+      icon: <Wind className="size-4" aria-hidden="true" />,
+    },
+    {
+      title: "Gas Turbine CHP Series",
+      href: "/products/gas-turbine-chp-series",
       icon: <Factory className="size-4" aria-hidden="true" />,
-    },
-    {
-      title: "Chemical MVR Crystallizer",
-      href: "/#projects",
-      icon: <Settings2 className="size-4" aria-hidden="true" />,
-    },
-    {
-      title: "Metallurgy & Paper Plants",
-      href: "/#projects",
-      icon: <Layers className="size-4" aria-hidden="true" />,
-    },
-  ],
-  "/platforms": [
-    {
-      title: "Thermodynamic Audit",
-      href: "/platforms",
-      icon: <Gauge className="size-4" aria-hidden="true" />,
-    },
-    {
-      title: "Modular Skid Fabrication",
-      href: "/platforms",
-      icon: <ShieldCheck className="size-4" aria-hidden="true" />,
-    },
-    {
-      title: "SCADA & DCS Telemetry",
-      href: "/platforms",
-      icon: <Cpu className="size-4" aria-hidden="true" />,
     },
   ],
 };
@@ -250,18 +224,20 @@ export function SiteHeader() {
     ).map((m) => ({
       title: `${m.model} — ${m.name}`,
       subtitle: `${m.capacityRange} · ${m.tempRange}`,
-      href: "/equipment",
+      href: `/products/${m.slug}`,
     }));
 
-    const refs = INDUSTRIAL_REFERENCES.filter(
+    const refs = PROJECT_CASES.filter(
       (r) =>
         r.title.toLowerCase().includes(q) ||
-        r.sector.toLowerCase().includes(q) ||
-        r.region.toLowerCase().includes(q)
+        r.client.toLowerCase().includes(q) ||
+        r.sectorLabel.toLowerCase().includes(q) ||
+        r.region.toLowerCase().includes(q) ||
+        r.heatSource.toLowerCase().includes(q)
     ).map((r) => ({
-      title: r.title,
-      subtitle: `${r.sector} · ${r.region}`,
-      href: "/#projects",
+      title: `${r.client} — ${r.installedCapacity}`,
+      subtitle: `${r.sectorLabel} · ${r.region}`,
+      href: `/case-studies/${r.slug}`,
     }));
 
     return [...machines, ...refs].slice(0, 5);
@@ -272,7 +248,7 @@ export function SiteHeader() {
     if (searchMatches.length > 0) {
       router.push(searchMatches[0].href);
     } else {
-      router.push("/equipment");
+      router.push("/products");
     }
     setSearchOpen(false);
     setSearchQuery("");
@@ -282,20 +258,18 @@ export function SiteHeader() {
     href === "/"
       ? pathname === "/"
       : !href.startsWith("/#") &&
-        (pathname === href || pathname.startsWith(`${href}/`));
+      (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hiddenOnScroll
-            ? "-translate-y-full opacity-0 pointer-events-none"
-            : "translate-y-0 opacity-100"
-        } ${
-          isGlassTransparent
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${hiddenOnScroll
+          ? "-translate-y-full opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100"
+          } ${isGlassTransparent
             ? "border-b border-white/15 bg-[#0c1e21]/30 text-white backdrop-blur-md"
             : "border-b border-[#c9d1d1] bg-white/95 text-[#0c1e21] shadow-sm backdrop-blur-md"
-        }`}
+          }`}
       >
         <div className="site-container flex h-[4.75rem] items-center justify-between gap-4">
           <Link
@@ -314,15 +288,14 @@ export function SiteHeader() {
                 <Link
                   href="/"
                   aria-current={isActive("/") ? "page" : undefined}
-                  className={`relative inline-flex min-h-11 items-center px-3 text-[15px] transition-colors ${
-                    isGlassTransparent
-                      ? isActive("/")
-                        ? "font-semibold text-white after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
-                        : "font-medium text-white/85 hover:text-white"
-                      : isActive("/")
-                        ? "font-semibold text-[#1e8a8a] after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
-                        : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
-                  }`}
+                  className={`relative inline-flex min-h-11 items-center px-3 text-[15px] transition-colors ${isGlassTransparent
+                    ? isActive("/")
+                      ? "font-semibold text-white after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
+                      : "font-medium text-white/85 hover:text-white"
+                    : isActive("/")
+                      ? "font-semibold text-[#1e8a8a] after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
+                      : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
+                    }`}
                 >
                   Home
                 </Link>
@@ -344,22 +317,20 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={`relative inline-flex min-h-11 items-center gap-1 px-3 text-[15px] transition-colors ${
-                          isGlassTransparent
-                            ? active
-                              ? "font-semibold text-white after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
-                              : "font-medium text-white/85 hover:text-white"
-                            : active
-                              ? "font-semibold text-[#1e8a8a] after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
-                              : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
-                        }`}
+                        className={`relative inline-flex min-h-11 items-center gap-1 px-3 text-[15px] transition-colors ${isGlassTransparent
+                          ? active
+                            ? "font-semibold text-white after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
+                            : "font-medium text-white/85 hover:text-white"
+                          : active
+                            ? "font-semibold text-[#1e8a8a] after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#1e8a8a]"
+                            : "font-medium text-[#0c1e21] hover:text-[#1e8a8a]"
+                          }`}
                       >
                         <span>{item.label}</span>
                         {subItems && (
                           <ChevronDown
-                            className={`size-3.5 transition-transform duration-200 ${
-                              dropdownOpen ? "rotate-180" : ""
-                            }`}
+                            className={`size-3.5 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""
+                              }`}
                             aria-hidden="true"
                           />
                         )}
@@ -368,7 +339,7 @@ export function SiteHeader() {
 
                     {subItems && dropdownOpen && (
                       <div className="absolute top-full left-0 z-50 pt-2">
-                        <ul className="w-[18.5rem] divide-y divide-[#ecf0f0] overflow-hidden rounded-xl border border-[#c9d1d1]/70 bg-white p-1.5 shadow-2xl">
+                        <ul className="w-[18.5rem] divide-y divide-[#ecf0f0] overflow-hidden rounded border border-[#c9d1d1]/70 bg-white p-1.5 shadow-2xl">
                           {subItems.map((sub) => (
                             <li key={sub.title}>
                               <Link
@@ -405,11 +376,10 @@ export function SiteHeader() {
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-expanded={searchOpen}
               aria-label={searchOpen ? "Close search" : "Open search"}
-              className={`inline-flex size-10 items-center justify-center rounded-full transition-colors ${
-                isGlassTransparent
-                  ? "bg-white text-[#0c1e21] hover:bg-[#d8e5e5]"
-                  : "bg-[#ecf0f0] text-[#0c1e21] hover:bg-[#d8e5e5]"
-              }`}
+              className={`inline-flex size-10 items-center justify-center rounded-full transition-colors ${isGlassTransparent
+                ? "bg-white text-[#0c1e21] hover:bg-[#d8e5e5]"
+                : "bg-[#ecf0f0] text-[#0c1e21] hover:bg-[#d8e5e5]"
+                }`}
             >
               {searchOpen ? (
                 <X className="size-4.5" aria-hidden="true" />
@@ -428,11 +398,10 @@ export function SiteHeader() {
               aria-label="Open engineering info drawer"
               aria-expanded={drawerExpanded}
               aria-controls="boomtec-mobile-drawer"
-              className={`inline-flex size-10 items-center justify-center rounded-lg transition-colors ${
-                isGlassTransparent
-                  ? "text-white hover:bg-white/10"
-                  : "text-[#0c1e21] hover:bg-[#ecf0f0]"
-              }`}
+              className={`inline-flex size-10 items-center justify-center rounded-lg transition-colors ${isGlassTransparent
+                ? "text-white hover:bg-white/10"
+                : "text-[#0c1e21] hover:bg-[#ecf0f0]"
+                }`}
             >
               <Menu className="size-6 stroke-[1.75]" aria-hidden="true" />
             </button>
@@ -444,11 +413,10 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label={searchOpen ? "Close search" : "Open search"}
-              className={`inline-flex size-10 items-center justify-center rounded-lg transition-colors ${
-                isGlassTransparent
-                  ? "bg-white/15 text-white backdrop-blur"
-                  : "bg-[#ecf0f0] text-[#0c1e21]"
-              }`}
+              className={`inline-flex size-10 items-center justify-center rounded-lg transition-colors ${isGlassTransparent
+                ? "bg-white/15 text-white backdrop-blur"
+                : "bg-[#ecf0f0] text-[#0c1e21]"
+                }`}
             >
               {searchOpen ? (
                 <X className="size-4.5" aria-hidden="true" />
@@ -471,11 +439,10 @@ export function SiteHeader() {
 
         {/* Frosted Search Overlay Bar */}
         <div
-          className={`overflow-hidden transition-all duration-300 ease-out ${
-            searchOpen
-              ? "max-h-80 border-t border-white/15 bg-[#0c1e21]/82 opacity-100 backdrop-blur-xl"
-              : "max-h-0 opacity-0 pointer-events-none"
-          }`}
+          className={`overflow-hidden transition-all duration-300 ease-out ${searchOpen
+            ? "max-h-80 border-t border-white/15 bg-[#0c1e21]/82 opacity-100 backdrop-blur-xl"
+            : "max-h-0 opacity-0 pointer-events-none"
+            }`}
         >
           <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
             <form
@@ -582,7 +549,7 @@ export function SiteHeader() {
                     onSubmit={(e) => {
                       e.preventDefault();
                       closeDrawer();
-                      router.push("/equipment");
+                      router.push("/products");
                     }}
                     className="mt-3 flex overflow-hidden rounded-lg bg-white"
                   >
@@ -637,9 +604,8 @@ export function SiteHeader() {
                             className="inline-flex size-10 items-center justify-center text-white/80 hover:text-white"
                           >
                             <ChevronDown
-                              className={`size-4 transition-transform ${
-                                expanded ? "rotate-180" : ""
-                              }`}
+                              className={`size-4 transition-transform ${expanded ? "rotate-180" : ""
+                                }`}
                               aria-hidden="true"
                             />
                           </button>

@@ -1,7 +1,7 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { BexonButton } from "@/components/bexon-button";
-import { AssessmentArrowButton } from "@/components/assessment-trigger";
 import { MACHINERY_CATALOG } from "@/data/boomtec-data";
 
 export function SolutionsSection() {
@@ -23,7 +23,7 @@ export function SolutionsSection() {
         </div>
 
         <div className="mt-12 space-y-5">
-          {MACHINERY_CATALOG.map((unit, idx) => (
+          {MACHINERY_CATALOG.slice(0, 4).map((unit, idx) => (
             <article
               key={unit.id}
               className="group relative overflow-hidden rounded-[12px] bg-white px-6 py-7 transition-all duration-300 hover:bg-[#1e8a8a] sm:px-9 sm:py-9"
@@ -38,7 +38,9 @@ export function SolutionsSection() {
                       {unit.model} · {unit.categoryLabel}
                     </p>
                     <h3 className="mt-1 text-xl font-semibold text-[#0c1e21] transition-colors group-hover:text-white sm:text-2xl">
-                      {unit.name}
+                      <Link href={`/products/${unit.slug}`}>
+                        {unit.name}
+                      </Link>
                     </h3>
                   </div>
                 </div>
@@ -51,11 +53,13 @@ export function SolutionsSection() {
                   <span className="rounded-full border border-[#c9d1d1] bg-[#ecf0f0] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0c1e21] transition-colors group-hover:border-white/30 group-hover:bg-white/15 group-hover:text-white">
                     {unit.capacityRange}
                   </span>
-                  <AssessmentArrowButton
-                    ariaLabel={`Assess ${unit.model}`}
-                    machinery={unit.model}
+                  <Link
+                    href={`/products/${unit.slug}`}
+                    aria-label={`View details for ${unit.name}`}
                     className="inline-flex size-12 items-center justify-center rounded-full border border-[#c9d1d1] bg-white text-[#0c1e21] transition-all duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-[#0c1e21] group-hover:text-white"
-                  />
+                  >
+                    <ArrowUpRight className="size-5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </article>
@@ -63,8 +67,8 @@ export function SolutionsSection() {
         </div>
 
         <div className="mt-10 text-center">
-          <BexonButton href="/equipment" variant="primary">
-            More Machinery
+          <BexonButton href="/products" variant="primary">
+            Explore All Products
           </BexonButton>
         </div>
       </div>

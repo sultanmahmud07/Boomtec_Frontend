@@ -138,36 +138,54 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-base font-semibold text-white">Equipment</h2>
+            <h2 className="text-base font-semibold text-white">Products</h2>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
-                <Link href="/equipment" className="transition-colors hover:text-white">
-                  BT-ORC 2400 Turbine Skid
+                <Link
+                  href="/products/magnetic-bearing-orc-turbine"
+                  className="transition-colors hover:text-white"
+                >
+                  Magnetic-Bearing ORC
                 </Link>
               </li>
               <li>
-                <Link href="/equipment" className="transition-colors hover:text-white">
-                  BT-MVR 1800 Compressor
+                <Link
+                  href="/products/reaction-axial-flow-orc-turbine"
+                  className="transition-colors hover:text-white"
+                >
+                  Axial-Flow ORC Turbine
                 </Link>
               </li>
               <li>
-                <Link href="/equipment" className="transition-colors hover:text-white">
-                  BT-PHE 4500 Exchanger
+                <Link
+                  href="/products/saturated-back-pressure-steam-turbine"
+                  className="transition-colors hover:text-white"
+                >
+                  Saturated Steam Turbines
                 </Link>
               </li>
               <li>
-                <Link href="/equipment" className="transition-colors hover:text-white">
-                  BT-EXP 950 Expander
+                <Link
+                  href="/products/magnetic-bearing-natural-gas-turbine"
+                  className="transition-colors hover:text-white"
+                >
+                  Natural Gas Turbines
                 </Link>
               </li>
               <li>
-                <Link href="/platforms" className="transition-colors hover:text-white">
-                  Thermal Route Audit
+                <Link
+                  href="/products/maglev-centrifugal-air-compressor"
+                  className="transition-colors hover:text-white"
+                >
+                  Mag-Lev Compressors &amp; Chillers
                 </Link>
               </li>
               <li>
-                <Link href="/platforms" className="transition-colors hover:text-white">
-                  SCADA &amp; DCS Integration
+                <Link
+                  href="/products/gas-turbine-chp-series"
+                  className="transition-colors hover:text-white"
+                >
+                  Gas Turbine CHP Series
                 </Link>
               </li>
             </ul>
@@ -187,8 +205,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#projects" className="transition-colors hover:text-white">
-                  China Projects
+                <Link href="/case-studies" className="transition-colors hover:text-white">
+                  Case Studies
                 </Link>
               </li>
               <li>
