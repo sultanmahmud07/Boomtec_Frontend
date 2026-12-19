@@ -5,6 +5,7 @@ import { SiteProvider } from "@/components/site-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { FloatingChatActions } from "@/components/floating-chat-actions";
 
 const monaSans = Mona_Sans({
   variable: "--font-mona-sans",
@@ -48,6 +49,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <FloatingChatActions />
           <ScrollProgress />
         </SiteProvider>
       </body>

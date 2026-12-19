@@ -70,19 +70,17 @@ export function CaseStudiesCatalog() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTab(tab.value)}
-                    className={`inline-flex min-h-10 items-center gap-2 rounded-[9px] px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e8a8a] sm:text-sm ${
-                      isSelected
+                    className={`inline-flex min-h-10 items-center gap-2 rounded-[9px] px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e8a8a] sm:text-sm ${isSelected
                         ? "bg-[#1e8a8a] text-white shadow-xs"
                         : "bg-[#ecf0f0]/70 text-[#364e52] hover:bg-[#d8e5e5]/70 hover:text-[#0c1e21]"
-                    }`}
+                      }`}
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold transition-colors ${
-                        isSelected
+                      className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold transition-colors ${isSelected
                           ? "bg-white/20 text-white"
                           : "bg-white text-[#0c1e21]"
-                      }`}
+                        }`}
                     >
                       {count}
                     </span>
